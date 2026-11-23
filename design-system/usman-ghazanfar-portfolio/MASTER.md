@@ -13,6 +13,21 @@
 
 ---
 
+## Current theme (AI & Data Engineering redesign) — supersedes the table below
+
+Navy, electric blue and white, set in `src/index.css` under `@theme`:
+
+| Token | Value | Notes |
+|---|---|---|
+| `--color-ink` | `#0a1020` | page background |
+| `--color-panel` | `#111a30` | raised cards |
+| `--color-accent` | `#3d8bff` | electric blue; 5.7:1 on ink, so dark text on blue buttons passes AA |
+| `--color-accent-2` | `#8dbbff` | small accent text (9.6:1 on ink) |
+| `--color-white` | `#f4f7fd` | headings (17.7:1) |
+| `--color-zinc-400` / `-500` | `#a9b4cc` / `#8b97b2` | body / muted text (9.1:1 / 6.5:1) |
+
+Type: Manrope for headings and body, JetBrains Mono for code and small labels. Motion: hero fade-in, the agent-diagram line draw and the nav progress line only; reduced-motion is respected.
+
 ## Owner overrides (these WIN over the generated values below)
 
 UI UX Pro Max recommended Minimalism & Swiss Style, Inter, subtle motion and spacious density (dials 3/3/3),

@@ -22,7 +22,7 @@ export const ABOUT_COPY = {
     {
       h2: 'Who I am',
       paragraphs: [
-        `I am Usman Ghazanfar, a web designer and developer who builds fast, search-friendly websites and the automation behind them. I work with React and Next.js for modern front ends, PHP and WordPress when a content-managed site is the better fit, and Python and n8n when a business needs repetitive work automated.`,
+        `I am Usman Ghazanfar, an AI engineering student and developer based in Faisalabad, Pakistan. I build AI agents, machine learning projects and web applications with Python, React and Next.js, and I take on freelance web and automation work alongside my studies.`,
         `I am studying for an Associate Degree in Artificial Intelligence at Punjab Group of Colleges, expected in 2027, and I work at SKILL SIDER supporting SEO, online marketing and web development. That mix matters: I think about how a site is built and how it will be found at the same time, instead of treating design, code and SEO as separate jobs.`,
       ],
     },

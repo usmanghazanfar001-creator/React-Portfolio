@@ -5,11 +5,11 @@ export const PROFILE = {
   name: 'Usman Ghazanfar',
   firstName: 'Usman',
   lastName: 'Ghazanfar',
-  title: 'Web Developer & AI Engineer',
+  title: 'AI Engineer & Data Enthusiast',
   location: 'Faisalabad, Pakistan',
   siteUrl: 'https://usmanghazanfar.vercel.app',
   tagline:
-    'I build AI-powered systems and websites — combining automation, machine learning and modern web engineering to help brands scale.',
+    'Building intelligent applications, AI-powered systems and data-driven solutions using Python, Machine Learning, Generative AI and modern database technologies.',
   email: 'Usmanghazanfar100@gmail.com',
   phone: '+92 305 9612867',
   whatsapp: '+92 305 9612867',
@@ -22,14 +22,14 @@ export const PROFILE = {
   openToWork: true,
 };
 
-// Hero copy. The original tagline (PROFILE.tagline) is kept and used in About and the footer.
+// Hero copy. The h1 reads: "Usman Ghazanfar — AI Engineer & Data Enthusiast".
 export const HERO = {
-  kicker: 'AI engineering · Software development',
+  kicker: 'AI engineering · Machine learning · Data',
   headline: 'Usman Ghazanfar',
-  headlineRest: 'Web Developer & AI Engineer',
+  headlineRest: 'AI Engineer & Data Enthusiast',
   support:
-    'I build fast, SEO-ready websites for businesses in Pakistan, and AI agents and workflow automations that cut manual work, with React, Next.js, Python and n8n.',
-  badges: ['AI Agents', 'LangGraph', 'Next.js', 'React', 'Python', 'n8n'],
+    'Building intelligent applications, AI-powered systems and data-driven solutions using Python, Machine Learning, Generative AI and modern database technologies.',
+  badges: ['Python', 'Machine Learning', 'Generative AI', 'AI Agents', 'LangGraph', 'SQL'],
 };
 
 export const NAV_LINKS = [
@@ -37,30 +37,31 @@ export const NAV_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
+  { href: '#education', label: 'Education' },
   { href: '#experience', label: 'Experience' },
-  { href: '#services', label: 'Services' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export const ABOUT = {
   intro: [
-    "I'm Usman Ghazanfar, a web developer and AI engineer based in Faisalabad, Pakistan. I build websites and AI systems that people actually use, from storefronts and listing sites to agents that run parts of a Shopify store, with Python, JavaScript, React, Next.js and n8n.",
-    "My work falls into three areas. In AI and automation, I've built a LangChain and LangGraph multi-agent store manager and a Shopify management system that cut repetitive manual work. In web products, I've shipped the MA Fabrics e-commerce storefront in Next.js, a real estate listing site with SEO built in from launch, the WeatherIQ forecast app and Lafzaly, an AI caption and subtitle generator for Roman Urdu creators. Behind them sits Descretiq, a Flask and SQLite learning app for discrete mathematics, which is where I sharpened my engineering foundations.",
-    "I'm studying for an Associate Degree in Artificial Intelligence at Punjab Group of Colleges (expected 2027) and working at SKILL SIDER, supporting SEO, online marketing and web development, so I build with both engineering and growth in mind. I'm open to work: if you need an AI agent, a workflow automation or a fast, SEO-ready website, get in touch.",
+    "I'm Usman Ghazanfar, based in Faisalabad, Pakistan, and I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
+    "I'm developing practical skills in Python, AI and Machine Learning, and I enjoy turning them into working software: a LangGraph multi-agent store manager, an AI caption generator for Roman Urdu creators and a Flask learning app for discrete mathematics.",
+    "I'm now expanding into Database Administration and Big Data Engineering. My goal is to become an AI and Data Engineering professional.",
   ],
   highlights: [
+    { icon: 'GraduationCap', text: 'Associate Degree in Artificial Intelligence (ADP-AI), expected 2027' },
     { icon: 'MapPin', text: 'Based in Faisalabad, Pakistan' },
-    { icon: 'GraduationCap', text: 'Associate Degree in Artificial Intelligence, expected 2027' },
     { icon: 'Briefcase', text: 'Working at SKILL SIDER' },
-    { icon: 'Handshake', text: 'Open to freelance and work opportunities' },
+    { icon: 'Handshake', text: 'Open to work and collaboration' },
   ],
   interests: [
     'Artificial Intelligence',
-    'Digital Marketing',
-    'SEO & Content Strategy',
-    'Web Design',
-    'Technology Trends',
-    'Workflow Automation',
+    'Machine Learning',
+    'Generative AI',
+    'AI Agents & Automation',
+    'Database Administration',
+    'Big Data Engineering',
+    'Python Development',
   ],
 };
 
@@ -71,48 +72,56 @@ export const STATS = [
   { label: 'Services Offered', value: 6, suffix: '' },
 ];
 
+// `items`    = skills already used in the projects on this site (established).
+// `learning` = technologies currently being studied. Move a name from `learning` to `items` once you have used it in real work.
 export const SKILL_GROUPS = [
   {
-    key: 'ai',
-    title: 'AI & Machine Learning',
+    key: 'programming',
+    title: 'Programming & Computer Science',
+    description: 'The core languages and fundamentals behind everything I build.',
+    icon: 'Code2',
+    items: ['Python', 'C++', 'JavaScript'],
+    learning: ['OOP', 'Data Structures & Algorithms'],
+  },
+  {
+    key: 'ai-ml',
+    title: 'Artificial Intelligence & Machine Learning',
     description: 'Intelligent systems, models and the maths behind them.',
     icon: 'BrainCircuit',
-    items: ['Artificial Intelligence', 'Machine Learning', 'Search Algorithms', 'Data Analysis'],
+    items: ['Machine Learning', 'Data Analysis', 'Search Algorithms'],
+    learning: ['Scikit-learn', 'NumPy', 'Pandas', 'TensorFlow', 'PyTorch'],
   },
   {
-    key: 'agents',
-    title: 'AI Agents & Automation',
-    description: 'Agents and workflows that take repetitive work off people.',
-    icon: 'Workflow',
-    items: ['AI Agents', 'LangChain', 'LangGraph', 'AI Automation', 'Workflow Automation', 'n8n'],
+    key: 'genai',
+    title: 'Generative AI & Agents',
+    description: 'LLM-powered applications, agents and automation.',
+    icon: 'Sparkles',
+    items: ['OpenAI API', 'LangChain', 'LangGraph', 'AI Agents', 'AI Automation', 'n8n'],
+    learning: ['Gemini API', 'RAG', 'Vector Databases'],
   },
   {
-    key: 'frontend',
-    title: 'Frontend Development',
-    description: 'Fast, responsive, accessible interfaces.',
-    icon: 'LayoutTemplate',
-    items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
+    key: 'dba',
+    title: 'Database Administration',
+    description: 'Storing, designing and protecting data.',
+    icon: 'Database',
+    items: ['SQL (SQLite)'],
+    learning: ['PostgreSQL', 'MySQL', 'Database Design', 'Normalization', 'Backup & Recovery', 'Query Optimization', 'Database Security'],
+  },
+  {
+    key: 'bigdata',
+    title: 'Big Data Engineering',
+    description: 'Moving and processing data at scale.',
+    icon: 'Layers',
+    items: [],
+    learning: ['Apache Hadoop', 'Apache Spark', 'Apache Kafka', 'ETL/ELT', 'Data Pipelines', 'Data Warehousing'],
   },
   {
     key: 'backend',
-    title: 'Backend Development',
-    description: 'Server-side logic, data and integrations.',
-    icon: 'Server',
-    items: ['Flask', 'SQLite', 'PHP', 'API Integration'],
-  },
-  {
-    key: 'languages',
-    title: 'Programming Languages',
-    description: 'Core languages behind everything I build.',
-    icon: 'Code2',
-    items: ['Python', 'C++', 'JavaScript'],
-  },
-  {
-    key: 'tools',
-    title: 'Tools & Technologies',
-    description: 'Platforms I ship and operate with.',
+    title: 'Backend & Development Tools',
+    description: 'Frameworks and tooling used to ship and run projects.',
     icon: 'Wrench',
-    items: ['Shopify', 'GitHub', 'Vercel', 'Google Search Console', 'Microsoft Office'],
+    items: ['Flask', 'API Integration', 'React', 'Next.js', 'Tailwind CSS', 'GitHub', 'Vercel'],
+    learning: ['FastAPI', 'Docker', 'Linux'],
   },
 ];
 
@@ -170,13 +179,16 @@ export const SERVICES = [
 export const PROJECTS = [
   {
     key: 'ma-fabrics',
+    tier: 'supporting',
+    demo: 'https://ma-fabrics.vercel.app/',
+    github: null,
     flow: ['Next.js storefront', 'Cart & accounts', 'Order tracking'],
     badge: 'Case — E-commerce',
     title: 'MA Fabrics – Premium Fabric Store',
     category: 'Web',
     kind: 'E-commerce',
     filters: ['Web Development', 'E-commerce'],
-    featured: 6,
+    featured: 5,
     tags: ['Next.js', 'E-commerce', 'UI/UX'],
     description:
       'A premium online storefront for a Lahore-based textile and suiting brand, with shop, collections, gallery and fabric videos.',
@@ -191,13 +203,16 @@ export const PROJECTS = [
   },
   {
     key: 'real-estate',
+    tier: 'supporting',
+    demo: 'https://hussnainestateadvisor.com/',
+    github: null,
     flow: ['Property search', 'Listing pages', 'SEO from launch'],
     badge: 'Case — Real Estate',
     title: 'Hussnain Estate Advisor – Real Estate Website',
     category: 'Web',
     kind: 'Web App',
     filters: ['Web Development'],
-    featured: 3,
+    featured: 4,
     tags: ['Web Development', 'SEO', 'UI/UX'],
     description:
       'A full real estate listing website featuring property search, detailed listing pages, and a clean, conversion-focused UI.',
@@ -212,13 +227,16 @@ export const PROJECTS = [
   },
   {
     key: 'discrete-solver',
+    tier: 'featured',
+    demo: 'https://descretiq.online/',
+    github: null,
     flow: ['Logic, sets, relations', 'Flask + SQLite', 'Quizzes & PDF export', 'Admin dashboard'],
     badge: 'Case — Flask',
     title: 'Descretiq – Discrete Mathematics Calculator',
     category: 'Web',
     kind: 'Education',
     filters: ['Web Development', 'Education'],
-    featured: 1,
+    featured: 3,
     tags: ['Python', 'Flask', 'SQLite'],
     description:
       'A full-stack educational web application covering logic, sets, relations, functions, combinatorics and number theory.',
@@ -233,6 +251,9 @@ export const PROJECTS = [
   },
   {
     key: 'lafzaly',
+    tier: 'featured',
+    demo: 'https://lafzaly.xyz/',
+    github: null,
     flow: ['Topic or video', 'Roman Urdu AI', 'Hook, caption & hashtags', 'SRT / VTT / MP4 export'],
     badge: 'Case — AI Web App',
     title: 'Lafzaly – Roman Urdu Caption Generator',
@@ -260,13 +281,16 @@ export const PROJECTS = [
   },
   {
     key: 'ai-development',
+    tier: 'other',
+    demo: null,
+    github: null,
     flow: ['Your idea', 'Build', 'Automate', 'Optimize'],
     badge: 'Service — AI Development',
     title: 'AI Development & Automation',
     category: 'AI',
     kind: 'AI Service',
     filters: ['AI & Automation'],
-    featured: 4,
+    featured: 7,
     tags: ['OpenAI', 'n8n', 'AI Agents', 'Python'],
     description:
       'AI development and automation: OpenAI integration, AI chatbots and agents, n8n and workflow automation, and custom AI solutions built with Python, Node.js and the ChatGPT API.',
@@ -281,13 +305,16 @@ export const PROJECTS = [
   },
   {
     key: 'weatheriq',
+    tier: 'supporting',
+    demo: 'https://weathercatch.vercel.app/',
+    github: null,
     flow: ['City or location', 'WeatherAPI.com', 'Forecast & air quality'],
     badge: 'Case — Weather App',
     title: 'WeatherIQ – Weather Forecast Web App',
     category: 'Web',
     kind: 'Web App',
     filters: ['Web Development'],
-    featured: 7,
+    featured: 6,
     tags: ['Next.js', 'Weather API', 'SEO', 'UI/UX'],
     description:
       'A fast weather web app with current conditions, hourly and daily forecasts, and air quality for locations worldwide.',
@@ -308,13 +335,16 @@ export const PROJECTS = [
   },
   {
     key: 'ai-ecommerce',
+    tier: 'featured',
+    demo: null,
+    github: 'https://github.com/usmanghazanfar001-creator/AI-E-Commerce-Store-Manager',
     flow: ['LangGraph', 'Specialised agents', 'Shopify store'],
     badge: 'Case — E-commerce',
     title: 'AI E-Commerce Store Manager',
     category: 'AI',
     kind: 'AI',
     filters: ['AI & Automation', 'E-commerce'],
-    featured: 5,
+    featured: 1,
     tags: ['LangChain', 'LangGraph', 'AI Agents', 'Shopify'],
     description:
       'An AI-powered e-commerce automation platform orchestrating specialized agents across a Shopify store.',
@@ -329,6 +359,9 @@ export const PROJECTS = [
   },
   {
     key: 'shopify-automation',
+    tier: 'other',
+    demo: null,
+    github: null,
     flow: ['Store operations', 'AI automation', 'Less manual work'],
     badge: 'Case — Shopify',
     title: 'Shopify Management Automation',
@@ -349,19 +382,13 @@ export const PROJECTS = [
   },
 ];
 
-// ---------------------------------------------------------------------------
-// TODO(owner): Lafzaly, WishCraft and JARVIS AI Assistant are not in the original content and no verified
-// details exist for them, so they are intentionally NOT rendered. Fill one in with real information and move it
-// into PROJECTS above (give it `featured: <number>` to place it in the top group). Nothing here is shown yet.
-//
-// {
-//   key: 'lafzaly', badge: 'Case — ?', title: 'Lafzaly', category: 'Web', kind: '?',
-//   filters: ['Web Development'], featured: 3, tags: [],
-//   description: '', problem: '', solution: '', features: [],
-//   link: 'https://…', linkLabel: 'View Project', linkType: 'demo',
-// },
-// Same shape for 'wishcraft' and 'jarvis' (category 'AI', filters ['AI & Automation'] for JARVIS).
-// ---------------------------------------------------------------------------
+// Planned projects: placeholders only. They are NOT completed work, so they are kept out of PROJECTS,
+// the JSON-LD project list and the /portfolio page. Add real details here once development starts.
+export const PLANNED_PROJECTS = [
+  { key: 'ai-database-assistant', title: 'AI Database Assistant', status: 'Planned' },
+  { key: 'big-data-analytics', title: 'Big Data Analytics Platform', status: 'Planned' },
+  { key: 'ml-prediction-system', title: 'Machine Learning Prediction System', status: 'Planned' },
+];
 
 export const PROJECT_FILTERS = ['All', 'AI & Automation', 'Web Development', 'E-commerce', 'SaaS', 'Education'];
 
@@ -405,3 +432,6 @@ export const WHY_WORK = [
   { icon: 'Briefcase', title: 'Digital marketing and web experience', text: 'At SKILL SIDER I support SEO, online marketing and web development, so I build with both engineering and growth in mind.' },
   { icon: 'Target', title: 'Usable, conversion-focused products', text: 'The focus is on products people actually use, with clear journeys that turn visitors into enquiries and customers.' },
 ];
+
+export const EDUCATION = TIMELINE.filter((t) => t.type === 'education');
+export const EXPERIENCE = TIMELINE.filter((t) => t.type === 'experience');

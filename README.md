@@ -1,16 +1,24 @@
 # Usman Ghazanfar — Portfolio v2
 
-Stack: React 19 · Vite · Tailwind CSS v4 · Motion · Lucide · self-hosted variable fonts.
+Stack: React 19 · Vite · Tailwind CSS v4 · Motion · Lucide · self-hosted variable fonts (Manrope, JetBrains Mono).
 
     npm install
     npm run dev      # local dev
     npm run build    # production build -> dist/
 
-All content (profile, skills, services, projects, timeline) lives in `src/data/content.js`. Edit it there.
+All content (profile, skills, projects, education, experience) lives in `src/data/content.js`. Edit it there.
+
+### Content model (`src/data/content.js`)
+
+- **Skills** (`SKILL_GROUPS`): each group has `items` (skills already used in shipped projects) and `learning` (shown with a dashed "Currently learning" style). When you have used a technology in real work, move it from `learning` to `items`. Only `items` feed the JSON-LD `knowsAbout` list.
+- **Projects** (`PROJECTS`): `tier` is `featured`, `supporting` or `other` (earlier work); `featured` is the sort order; `demo` and `github` hold the links. Add a `github` URL only when the repository exists.
+- **Planned projects** (`PLANNED_PROJECTS`): placeholders marked "Planned". They are deliberately not in `PROJECTS`, the JSON-LD list or `/portfolio`. When one is built, move it into `PROJECTS` with real details.
+- **Education / experience**: `TIMELINE` entries of type `education` or `experience` feed the two sections.
+- `SERVICES` and `WHY_WORK` are no longer shown on the home page but are still exported because the service pages (`/services/...`) use them.
 
 ## Design system
 
-Tokens (colours, fonts) are in `src/index.css` under `@theme`; the rules behind them are in `design-system/usman-ghazanfar-portfolio/MASTER.md`.
+Tokens (navy `#0a1020`, electric blue `#3d8bff`, white) are in `src/index.css` under `@theme`; the rules behind them are in `design-system/usman-ghazanfar-portfolio/MASTER.md`.
 Project screenshots: drop `<project-key>.webp` into `src/assets/projects/` (see the README there) and they appear on the cards.
 Contact form: set `VITE_CONTACT_ENDPOINT` (for example a Formspree form URL) to send messages from the page; without it the form opens the visitor's email app.
 

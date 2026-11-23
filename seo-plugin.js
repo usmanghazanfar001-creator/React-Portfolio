@@ -5,7 +5,7 @@
 //   3. emits sitemap.xml (home + every generated page) with a fresh <lastmod> and robots.txt,
 //   4. statically generates the service / blog / about / contact / portfolio pages from ./site (see site/build-pages.js),
 //   5. preloads the critical latin web fonts on every page (fewer layout shifts).
-import { PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, SERVICES, PROJECTS, TIMELINE, WHY_WORK } from './src/data/content.js'
+import { PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE } from './src/data/content.js'
 import { SITE, gaSnippet } from './site/config.js'
 import { buildPages } from './site/build-pages.js'
 import { businessNode, serviceNode } from './site/schema.js'
@@ -15,25 +15,25 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const ul = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
 
 function fallbackHtml() {
-  const projects = PROJECTS.map(
+  const link = (url, label) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`
+  const projects = [...PROJECTS].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99)).map(
     (p) => `<article><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
-      <p><strong>Problem:</strong> ${esc(p.problem)}</p><p><strong>Solution:</strong> ${esc(p.solution)}</p>
+      <p><strong>Problem solved:</strong> ${esc(p.problem)}</p><p><strong>Solution implemented:</strong> ${esc(p.solution)}</p>
       ${ul(p.features)}<p>Technologies: ${esc(p.tags.join(', '))}</p>
-      ${p.link ? `<p><a href="${esc(p.link)}" rel="noopener">${esc(p.linkLabel)}: ${esc(p.title)}</a></p>` : ''}</article>`,
+      <p>${[p.demo && link(p.demo, `Live demo: ${p.title}`), p.github && link(p.github, `GitHub: ${p.title}`), p.linkType === 'service' && p.link && link(p.link, `${p.linkLabel}: ${p.title}`)].filter(Boolean).join(' · ')}</p></article>`,
   ).join('')
-  const services = SERVICES.map((s) => `<article><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p>${ul(s.points)}</article>`).join('')
-  const skills = SKILL_GROUPS.map((g) => `<article><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>${ul(g.items)}</article>`).join('')
-  const timeline = TIMELINE.map((t) => `<article><h3>${esc(t.title)}</h3><p>${esc(t.place)} · ${esc(t.date)}</p>${ul(t.bullets)}</article>`).join('')
+  const planned = `<h3>Planned projects (not completed)</h3>${ul(PLANNED_PROJECTS.map((p) => `${p.title} (${p.status})`))}`
+  const skills = SKILL_GROUPS.map((g) => `<article><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>${g.items.length ? ul(g.items) : ''}${g.learning?.length ? `<p>Currently learning:</p>${ul(g.learning)}` : ''}</article>`).join('')
+  const entries = (list, label) => list.map((t) => `<article><h3>${esc(t.title)}</h3><p>${esc(t.place)} · ${esc(t.date)}</p>${label ? `<p>${label}:</p>` : ''}${ul(t.bullets)}</article>`).join('')
   return `<div class="boot" aria-hidden="true"><span></span></div><div class="seo-static">
 <header><nav aria-label="Main">${NAV_LINKS.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ')} · ${[...SITE.globalPages, ...SITE.servicePages].map((s) => `<a href="/${s.slug}">${esc(s.label)}</a>`).join(' · ')} · ${SITE.featuredGuides.map((g) => `<a href="/blog/${g.slug}">${esc(g.label)}</a>`).join(' · ')} · <a href="/services">All services</a> · <a href="/portfolio">Portfolio</a> · <a href="/blog">Blog</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></nav></header>
 <main>
-<section id="home"><h1>${esc(HERO.headline)} ${esc(HERO.headlineRest)}</h1><p>${esc(HERO.kicker)} — ${esc(PROFILE.title)} in ${esc(PROFILE.location)}</p><p>${esc(HERO.support)}</p>${ul(HERO.badges)}<p>${esc(PROFILE.tagline)}</p></section>
-<section id="about"><h2>About ${esc(PROFILE.name)}</h2>${ABOUT.intro.map((p) => `<p>${esc(p)}</p>`).join('')}${ul(ABOUT.highlights.map((h) => h.text))}<h3>Interests</h3>${ul(ABOUT.interests)}</section>
+<section id="home"><h1>${esc(HERO.headline)} — ${esc(HERO.headlineRest)}</h1><p>${esc(HERO.kicker)} — ${esc(PROFILE.title)} in ${esc(PROFILE.location)}</p><p>${esc(HERO.support)}</p>${ul(HERO.badges)}</section>
+<section id="about"><h2>About ${esc(PROFILE.name)}</h2>${ABOUT.intro.map((p) => `<p>${esc(p)}</p>`).join('')}${ul(ABOUT.highlights.map((h) => h.text))}<h3>Technical interests</h3>${ul(ABOUT.interests)}</section>
 <section id="skills"><h2>Skills &amp; Technologies</h2>${skills}</section>
-<section id="services"><h2>AI, Automation &amp; Web Development Services</h2>${services}</section>
-<section id="projects"><h2>Selected Projects</h2>${projects}</section>
-<section id="experience"><h2>Experience &amp; Education</h2>${timeline}</section>
-<section id="why"><h2>Why work with me</h2>${WHY_WORK.map((w) => `<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>`).join('')}</section>
+<section id="projects"><h2>Projects</h2>${projects}${planned}</section>
+<section id="education"><h2>Education</h2>${entries(EDUCATION, 'Coursework areas')}</section>
+<section id="experience"><h2>Experience</h2>${entries(EXPERIENCE)}</section>
 <section id="contact"><h2>Contact ${esc(PROFILE.name)}</h2><ul>
 <li><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></li>
 <li><a href="${esc(PROFILE.whatsappLink)}" rel="noopener">WhatsApp ${esc(PROFILE.whatsapp)}</a></li>
@@ -80,7 +80,7 @@ function jsonLd() {
 import fs from 'node:fs'
 import path from 'node:path'
 
-const FONT_RE = /^(manrope|fraunces)-latin-wght-normal-.+\.woff2$/
+const FONT_RE = /^manrope-latin-wght-normal-.+\.woff2$/
 
 // Reads the freshly built dist/index.html to learn the hashed CSS / font / image file names.
 function discoverAssets(outDir) {

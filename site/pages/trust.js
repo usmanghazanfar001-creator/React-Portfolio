@@ -26,8 +26,8 @@ function testimonialsSection() {
 
 /* ---------------- portfolio / case studies ---------------- */
 const GROUPS = [
-  { h2: 'Websites and web apps', cats: ['Web'], intro: 'Business sites, storefronts and web applications built with Next.js, React and Flask, each with a clear problem to solve.' },
   { h2: 'AI and automation projects', cats: ['AI', 'Automation'], intro: 'Agents and workflows that take repetitive work off a store owner or team.' },
+  { h2: 'Websites and web apps', cats: ['Web'], intro: 'Business sites, storefronts and web applications built with Next.js, React and Flask, each with a clear problem to solve.' },
   { h2: 'Other engineering projects', cats: ['Other'], intro: 'Foundational software work that sits underneath everything else I build.' },
 ]
 
@@ -58,7 +58,7 @@ function portfolioBody() {
   return `${pageHeader({
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }],
     eyebrow: 'Portfolio',
-    h1: 'Web Design Portfolio and Case Studies',
+    h1: 'Projects and Case Studies',
     lead: 'Real projects with the problem, the solution and the features I built. Where a project is live, you can open it and test the speed and mobile experience yourself.',
   })}
 ${groups}
@@ -82,7 +82,7 @@ ${s.bullets ? ul(s.bullets) : ''}
   return `${pageHeader({
     crumbs: [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }],
     eyebrow: 'About',
-    h1: 'About Usman Ghazanfar, AI and Web Developer',
+    h1: 'About Usman Ghazanfar, AI Engineer & Data Enthusiast',
     lead: 'I build fast, search-friendly websites and AI-powered automation for businesses worldwide, including clients in Sharjah, Dubai and across the UAE.',
   })}
 <div class="mx-auto max-w-4xl px-5">
@@ -171,8 +171,8 @@ const contactScript = `
 export const trustPages = (assets) => [
   {
     path: '/portfolio',
-    title: 'Web Design Portfolio & Case Studies | Usman Ghazanfar',
-    description: 'Real web design, e-commerce and AI automation projects with the problem, solution and features for each. See the work before you hire.',
+    title: 'AI & Software Projects, Case Studies | Usman Ghazanfar',
+    description: 'AI, automation and web projects by Usman Ghazanfar, each with the problem solved, the solution built and the technologies used.',
     body: portfolioBody(),
     schema: [
       {
@@ -195,8 +195,8 @@ export const trustPages = (assets) => [
   },
   {
     path: '/about',
-    title: 'About Usman Ghazanfar | AI & Web Developer',
-    description: 'Meet Usman Ghazanfar: an AI and web developer building automation, AI agents and fast, SEO-ready websites for clients worldwide and in the UAE.',
+    title: 'About Usman Ghazanfar | AI Engineer & Data Enthusiast',
+    description: 'Usman Ghazanfar is an AI engineering student in Pakistan building AI agents, machine learning and data projects, and taking on freelance work.',
     body: aboutBody(assets),
     schema: [{ '@type': 'AboutPage', '@id': abs('/about') + '#page', url: abs('/about'), name: 'About Usman Ghazanfar', mainEntity: { '@id': ids.person } }, personNode()],
   },
