@@ -1,5 +1,17 @@
 # SEO — things only you can do
 
+## NOVIQO Technologies: branding and SEO launch checklist
+1. **Get a brand domain.** `usmanghazanfar.vercel.app` carries your personal name, which weakens the NOVIQO brand in search. Register a domain (for example noviqo.com or noviqo.tech, whichever is free), add it in Vercel, then set the environment variable `SITE_URL=https://yourdomain` and redeploy. Canonicals, the sitemap, robots.txt, Open Graph tags and structured data all follow `SITE_URL`.
+2. **Keep the old address working.** After the move, add a permanent redirect from the old `.vercel.app` URLs to the new domain (Vercel project settings), then use Search Console's change-of-address / re-verification and submit the new sitemap.
+3. **Search Console and Bing Webmaster Tools.** Verify the new domain, submit `/sitemap.xml`, and request indexing for `/`, `/services`, `/portfolio`, `/about` and `/contact`.
+4. **LinkedIn Company Page** named exactly "NOVIQO Technologies", with the logo, tagline and website. Then add its URL to `extraSameAs` in `site/config.js` so it appears in the structured data.
+5. **Google Business Profile** only if you have a real, verifiable business address and phone. Never publish an address you do not have.
+6. **Consistent name, logo and description** on GitHub, Fiverr, LinkedIn and any directory: "NOVIQO Technologies — Innovate · Automate · Grow".
+7. **Check the name.** Search for existing businesses and trademarks called NOVIQO in your market and confirm the domain and social handles are free before investing further.
+8. **Add proof as it becomes real:** client names with permission, testimonials, a founding year, team size or registration details. The site states none of these today, on purpose.
+9. **Pages for Cloud Solutions, Data Solutions and IT Consulting.** Write them only from work you have actually delivered or can honestly offer, then add them to `COMPANY_SERVICES[].links` and `site/data`.
+
+
 ## After deploying the /services/ restructure (important)
 - All service pages now live under `/services/...` and the old addresses permanently redirect (see `vercel.json`).
 - In Search Console: **submit the sitemap again** and use URL Inspection → *Request indexing* for `/services` and the new service pages.

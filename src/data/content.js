@@ -7,7 +7,9 @@ export const PROFILE = {
   lastName: 'Ghazanfar',
   title: 'AI Engineer & Data Enthusiast',
   location: 'Faisalabad, Pakistan',
-  siteUrl: 'https://usmanghazanfar.vercel.app',
+  // Canonical origin. When NOVIQO gets its own domain, set SITE_URL in Vercel (e.g. https://noviqo.com) and redeploy:
+  // canonicals, sitemap, robots, Open Graph and JSON-LD all follow it. No trailing slash.
+  siteUrl: ((typeof process !== 'undefined' && process.env && process.env.SITE_URL) || 'https://usmanghazanfar.vercel.app').replace(/\/+$/, ''),
   tagline:
     'Building intelligent applications, AI-powered systems and data-driven solutions using Python, Machine Learning, Generative AI and modern database technologies.',
   email: 'Usmanghazanfar100@gmail.com',
@@ -22,33 +24,35 @@ export const PROFILE = {
   openToWork: true,
 };
 
-// Hero copy. The h1 reads: "Usman Ghazanfar — AI Engineer & Data Enthusiast".
+// Hero copy. The h1 is the NOVIQO logo (with alt text) plus a screen-reader suffix: "NOVIQO Technologies — IT & Technology Solutions".
 export const HERO = {
-  kicker: 'AI engineering · Machine learning · Data',
-  headline: 'Usman Ghazanfar',
-  headlineRest: 'AI Engineer & Data Enthusiast',
+  kicker: 'IT & technology solutions',
+  headline: 'NOVIQO Technologies',
+  headlineRest: 'IT & Technology Solutions',
+  lead: 'IT and technology solutions to innovate, automate and grow.',
   support:
-    'Building intelligent applications, AI-powered systems and data-driven solutions using Python, Machine Learning, Generative AI and modern database technologies.',
+    'NOVIQO Technologies delivers web development, cloud solutions, AI & automation, data solutions and IT consulting. Founded and led by Usman Ghazanfar.',
   badges: ['Python', 'Machine Learning', 'Generative AI', 'AI Agents', 'LangGraph', 'SQL'],
 };
 
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
+  { href: '#services', label: 'Services' },
+  { href: '#projects', label: 'Work' },
+  { href: '#skills', label: 'Technology' },
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#education', label: 'Education' },
-  { href: '#experience', label: 'Experience' },
+  { href: '#founder', label: 'Founder' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export const ABOUT = {
   intro: [
-    "I'm Usman Ghazanfar, based in Faisalabad, Pakistan, and I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
+    "I'm Usman Ghazanfar, founder of NOVIQO Technologies, based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
     "I'm developing practical skills in Python, AI and Machine Learning, and I enjoy turning them into working software: a LangGraph multi-agent store manager, an AI caption generator for Roman Urdu creators and a Flask learning app for discrete mathematics.",
     "I'm now expanding into Database Administration and Big Data Engineering. My goal is to become an AI and Data Engineering professional.",
   ],
   highlights: [
+    { icon: 'Briefcase', text: 'Founder of NOVIQO Technologies' },
     { icon: 'GraduationCap', text: 'Associate Degree in Artificial Intelligence (ADP-AI), expected 2027' },
     { icon: 'MapPin', text: 'Based in Faisalabad, Pakistan' },
     { icon: 'Briefcase', text: 'Working at SKILL SIDER' },
@@ -435,3 +439,69 @@ export const WHY_WORK = [
 
 export const EDUCATION = TIMELINE.filter((t) => t.type === 'education');
 export const EXPERIENCE = TIMELINE.filter((t) => t.type === 'experience');
+
+// ---------------------------------------------------------------------------
+// NOVIQO Technologies: company identity. The brand sheet (logo, tagline, five service areas) is the source.
+// Nothing here states a founding year, team size, client count or registration: add those only when they are real.
+export const COMPANY = {
+  name: 'NOVIQO Technologies',
+  shortName: 'NOVIQO',
+  tagline: 'Innovate · Automate · Grow',
+  founder: PROFILE.name,
+  founderTitle: 'Founder, NOVIQO Technologies',
+  description:
+    'NOVIQO Technologies delivers web development, cloud solutions, AI & automation, data solutions and IT consulting. Founded by Usman Ghazanfar.',
+  logo: '/brand/noviqo-logo.webp',
+  mark: '/brand/noviqo-mark.webp',
+};
+
+// `stack` lists only technologies already used in the founder's projects (see SKILL_GROUPS `items`).
+export const COMPANY_SERVICES = [
+  {
+    key: 'web-development',
+    title: 'Web Development',
+    icon: 'Code2',
+    description: 'Fast, responsive websites and web applications, from company sites to custom tools.',
+    stack: ['React', 'Next.js', 'Flask', 'Tailwind CSS'],
+    links: [{ label: 'React & Next.js development', href: '/services/react-nextjs-development' }, { label: 'Web design in Sharjah', href: '/services/web-design-sharjah' }],
+  },
+  {
+    key: 'cloud-solutions',
+    title: 'Cloud Solutions',
+    icon: 'Cloud',
+    description: 'Cloud hosting and deployment for web applications and services, with version control and automated deploys.',
+    stack: ['Vercel', 'GitHub'],
+    links: [],
+  },
+  {
+    key: 'ai-automation',
+    title: 'AI & Automation',
+    icon: 'Cpu',
+    description: 'AI agents, LLM-powered applications and workflow automation that replace repetitive manual work.',
+    stack: ['LangGraph', 'LangChain', 'OpenAI API', 'n8n'],
+    links: [{ label: 'AI automation services', href: '/services/ai-automation' }, { label: 'AI agent development', href: '/services/ai-agent-development' }, { label: 'n8n workflow automation', href: '/services/n8n-automation' }],
+  },
+  {
+    key: 'data-solutions',
+    title: 'Data Solutions',
+    icon: 'Database',
+    description: 'Data analysis and database solutions that turn raw data into something a business can use.',
+    stack: ['Python', 'SQL (SQLite)', 'Data Analysis'],
+    links: [],
+  },
+  {
+    key: 'it-consulting',
+    title: 'IT Consulting',
+    icon: 'Headset',
+    description: 'Practical guidance on choosing, planning and adopting the right technology for your business.',
+    stack: [],
+    links: [{ label: 'Technical SEO services', href: '/services/technical-seo' }],
+  },
+];
+
+// Principles from the tagline "Innovate · Automate · Grow".
+export const COMPANY_PRINCIPLES = [
+  { key: 'innovate', title: 'Innovate', text: 'Applying modern tools such as AI and machine learning to real business problems.' },
+  { key: 'automate', title: 'Automate', text: 'Replacing repetitive manual work with AI agents and workflow automation.' },
+  { key: 'grow', title: 'Grow', text: 'Building software and data foundations that can scale with a business.' },
+];

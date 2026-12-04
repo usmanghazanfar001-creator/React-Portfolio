@@ -1,5 +1,5 @@
 // JSON-LD builders. IDs are stable so the home page graph and every other page reference the same entities.
-import { PROFILE, SERVICES } from '../src/data/content.js'
+import { PROFILE, COMPANY, SERVICES } from '../src/data/content.js'
 import { SITE, abs } from './config.js'
 
 export const ids = {
@@ -21,12 +21,14 @@ export function businessNode({ withCatalog = false } = {}) {
   const node = {
     '@type': 'ProfessionalService',
     '@id': ids.business,
-    name: `${PROFILE.name} — AI Automation & Web Development`, // TODO(owner): use your registered business name if you have one
+    name: COMPANY.name, // TODO(owner): if the company has a registered legal name, use it here
+    alternateName: COMPANY.shortName,
+    slogan: COMPANY.tagline,
     url: abs('/'),
-    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 }, // TODO(owner): replace with your real logo file
+    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 }, // NOVIQO app-icon tile
     image: abs(SITE.ogImage),
     description:
-      'Web development, SEO-ready websites, AI automation, AI agents and n8n workflows for businesses in Pakistan and worldwide, including Sharjah, Dubai and the UAE.',
+      'NOVIQO Technologies delivers web development, cloud solutions, AI & automation, data solutions and IT consulting, including web design and automation for businesses in Pakistan and worldwide, Sharjah, Dubai and the UAE.',
     email: PROFILE.email,
     telephone: PROFILE.phone.replace(/\s/g, ''),
     // Address below is the one already published on the site (Faisalabad, Pakistan).

@@ -11,7 +11,7 @@ export const SITE = {
   whatsappLink: PROFILE.whatsappLink,
   locale: 'en_US',
   ogImage: '/og-image.jpg', // 1200x630
-  ogImageAlt: 'Usman Ghazanfar — AI automation and web development',
+  ogImageAlt: 'NOVIQO Technologies — Innovate, Automate, Grow. IT and technology solutions.',
   // Pages in the top-level "Services" menu, in display order.
   servicePages: [
     { slug: 'services/web-design-sharjah', label: 'Web Design Sharjah' },

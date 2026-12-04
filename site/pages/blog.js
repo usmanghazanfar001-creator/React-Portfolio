@@ -72,7 +72,7 @@ ${wrap(`${p('Looking for help rather than reading? See my [AI automation service
 export const blogPages = () => [
   {
     path: '/blog',
-    title: 'AI Automation & Web Design Blog | Usman Ghazanfar',
+    title: 'AI Automation & Web Design Blog | NOVIQO',
     description: 'Practical guides on AI automation, n8n, Shopify, Next.js and web design, plus website costs and trends for businesses in Sharjah and the UAE.',
     body: indexBody(),
     schema: [

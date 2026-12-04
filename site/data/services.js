@@ -99,7 +99,7 @@ const UAE_PAGES = [
     serviceName: 'E-commerce Website Development in the UAE',
     nav: 'E-commerce Website Development UAE',
     blurb: 'Fast online stores with local payments, AED pricing, order tracking and automation.',
-    metaTitle: 'E-commerce Website Development UAE | Usman Ghazanfar',
+    metaTitle: 'E-commerce Website Development UAE | NOVIQO',
     metaDescription:
       'E-commerce website development for UAE brands: fast Next.js stores, AED pricing, local payment options and WhatsApp support. Request a quote.',
     eyebrow: 'E-commerce · UAE',
@@ -179,7 +179,7 @@ const UAE_PAGES = [
     blurb: 'Lightweight, secure WordPress sites your team can update without a developer.',
     metaTitle: 'WordPress Development Dubai | WordPress Website Development',
     metaDescription:
-      'WordPress website development for Dubai businesses: custom themes, fast hosting setup, WooCommerce, security and SEO. Get a quote from Usman Ghazanfar.',
+      'WordPress website development for Dubai businesses: custom themes, fast hosting setup, WooCommerce, security and SEO. Get a quote from NOVIQO Technologies.',
     eyebrow: 'WordPress · Dubai',
     h1: 'WordPress Development in Dubai for Fast, Easy-to-Manage Websites',
     lead:
@@ -256,7 +256,7 @@ const UAE_PAGES = [
     serviceName: 'Website Redesign in the UAE',
     nav: 'Website Redesign UAE',
     blurb: 'Modernise your site for speed, mobile and conversions without losing your search rankings.',
-    metaTitle: 'Website Redesign Services UAE | Usman Ghazanfar',
+    metaTitle: 'Website Redesign Services UAE | NOVIQO',
     metaDescription:
       'Website redesign for UAE businesses: faster pages, modern design, better mobile experience and SEO that protects your rankings. Request a site review.',
     eyebrow: 'Website redesign · UAE',

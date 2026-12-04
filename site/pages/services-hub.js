@@ -32,8 +32,8 @@ ${ctaBlock({ heading: 'Tell me what you want to improve', text: 'Describe your b
 export const servicesHubPages = () => [
   {
     path: '/services',
-    title: 'AI, Web Development & SEO Services | Usman Ghazanfar',
-    description: 'All services from Usman Ghazanfar: AI automation, AI agents and chatbots, web development, Shopify stores and technical SEO. Free consultation.',
+    title: 'IT, AI & Web Development Services | NOVIQO',
+    description: 'NOVIQO Technologies services: web development, cloud solutions, AI & automation, data solutions and IT consulting, plus Shopify and technical SEO.',
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }],
     body: body(),
     schema: [

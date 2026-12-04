@@ -1,7 +1,7 @@
 // Page shell shared by every generated page: <head> SEO tags, nav, footer + small UI blocks.
 // Uses the same Tailwind tokens/classes as the React home page so the look stays consistent.
 // No client JavaScript is needed (menus use :hover/:focus-within and <details>), which keeps Core Web Vitals clean.
-import { PROFILE } from '../src/data/content.js'
+import { PROFILE, COMPANY } from '../src/data/content.js'
 import { SITE, abs, gaSnippet } from './config.js'
 import { esc, inline, jsonLdScript } from './html.js'
 
@@ -25,10 +25,12 @@ export function head({ title, description, path, type = 'website', jsonLd, asset
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
+<meta name="application-name" content="NOVIQO" />
+<meta name="apple-mobile-web-app-title" content="NOVIQO" />
 <meta name="theme-color" content="#0a1020" />
 <meta name="color-scheme" content="dark" />
 <meta property="og:type" content="${type}" />
-<meta property="og:site_name" content="${esc(PROFILE.name)}" />
+<meta property="og:site_name" content="${esc(COMPANY.name)}" />
 <meta property="og:locale" content="${SITE.locale}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
@@ -68,7 +70,7 @@ export function nav(activePath = '') {
   const top = (href, label) => `<li><a href="${href}"${cur(href)} class="${link}${href === activePath ? ' bg-white/10 text-white' : ''}">${label}</a></li>`
   return `<header class="fixed inset-x-0 top-0 z-50">
 <nav aria-label="Main" class="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-line bg-ink/70 px-5 py-2.5 backdrop-blur-xl max-sm:mx-3">
-<a href="/" class="font-display text-lg font-bold text-white" aria-label="${esc(PROFILE.name)} — home">${esc(PROFILE.firstName)}<span class="grad-text">.</span></a>
+<a href="/" class="flex items-center gap-2 text-white" aria-label="${esc(COMPANY.name)} — home"><img src="${COMPANY.mark}" width="40" height="32" alt="NOVIQO logo" class="h-7 w-auto" /><span class="font-display text-base font-extrabold tracking-wide">NOVIQO</span></a>
 <ul class="hidden items-center gap-1 md:flex">
 ${top('/', 'Home')}
 <li class="group relative"><a href="/services" class="${link}">Services</a>
@@ -93,8 +95,9 @@ export function footer() {
   const a = 'text-zinc-400 hover:text-white'
   return `<footer class="mt-24 border-t border-line">
 <div class="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-5">
-<div><p class="font-display text-xl font-bold text-white">${esc(PROFILE.name)}</p>
-<p class="mt-3 text-sm leading-relaxed text-zinc-500">AI automation and web development for businesses worldwide, including Sharjah, Dubai and the UAE.</p></div>
+<div><img src="${COMPANY.logo}" width="986" height="247" alt="${esc(COMPANY.name)}" loading="lazy" class="h-auto w-44" />
+<p class="mt-4 text-sm text-zinc-400">${esc(COMPANY.tagline)}</p>
+<p class="mt-2 text-sm leading-relaxed text-zinc-500">Founded by ${esc(PROFILE.name)}. IT and technology solutions, including web design and automation for businesses worldwide, Sharjah, Dubai and the UAE.</p></div>
 <nav aria-label="AI and development services"><h2 class="font-display text-sm font-semibold uppercase tracking-widest text-white">AI &amp; Development</h2>
 <ul class="${col}">${SITE.globalPages.map((s) => `<li><a class="${a}" href="/${s.slug}">${esc(s.label)}</a></li>`).join('')}</ul></nav>
 <nav aria-label="Web design services"><h2 class="font-display text-sm font-semibold uppercase tracking-widest text-white">Web Design · UAE</h2>
@@ -107,7 +110,7 @@ export function footer() {
 <li><a class="${a}" href="${esc(PROFILE.linkedin)}" rel="me noopener">LinkedIn</a></li>
 <li><a class="${a}" href="${esc(PROFILE.github)}" rel="me noopener">GitHub</a></li></ul></div>
 </div>
-<p class="border-t border-line py-6 text-center text-sm text-zinc-500">© ${new Date().getFullYear()} ${esc(PROFILE.name)} · ${esc(PROFILE.location)}</p>
+<p class="border-t border-line py-6 text-center text-sm text-zinc-500">© ${new Date().getFullYear()} ${esc(COMPANY.name)} · Founded by ${esc(PROFILE.name)} · ${esc(PROFILE.location)}</p>
 </footer>`
 }
 

@@ -4,6 +4,7 @@
 // minimum word counts. Exits with code 1 if anything fails, so it can run in CI.
 import { buildPages } from '../site/build-pages.js'
 import { sitePolicy } from '../site/policy.js'
+import { PROFILE } from '../src/data/content.js'
 
 const pages = buildPages({ headHtml: '', profileImg: '/assets/profile-test.webp' })
 const paths = new Set(['/', ...pages.map((p) => p.path)])
@@ -22,7 +23,7 @@ for (const pg of pages) {
   if (!desc) fail(path, 'missing meta description')
   if (text(desc).length > 160) fail(path, `description ${text(desc).length} chars (>160)`)
   if (one(/<h1[\s>]/g) !== 1) fail(path, `expected exactly 1 <h1>, found ${one(/<h1[\s>]/g)}`)
-  if (!html.includes(`<link rel="canonical" href="https://usmanghazanfar.vercel.app${path === '/' ? '/' : path}"`)) fail(path, 'canonical missing/wrong')
+  if (!html.includes(`<link rel="canonical" href="${PROFILE.siteUrl}${path === '/' ? '/' : path}"`)) fail(path, 'canonical missing/wrong')
   if (!/<html lang="en">/.test(html)) fail(path, 'missing lang="en"')
   for (const k of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card', 'twitter:image']) {
     if (!html.includes(`"${k}"`)) fail(path, `missing ${k}`)

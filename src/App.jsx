@@ -2,17 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, MotionConfig, useScroll, useReducedMotion } from 'motion/react'
 import {
   ArrowUpRight, ArrowUp, Phone, MapPin, X, Menu, Check, Send,
-  Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, GraduationCap, Briefcase, Handshake,
+  Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, GraduationCap, Briefcase, Handshake, Cloud, Cpu, Headset,
 } from 'lucide-react'
 import {
-  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE,
+  PROFILE, COMPANY, COMPANY_SERVICES, COMPANY_PRINCIPLES, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE,
 } from './data/content'
 import profileImg from './assets/images/profile.webp'
 import { SITE } from '../site/config'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
-const ICONS = { Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, MapPin, GraduationCap, Briefcase, Handshake }
+const ICONS = { Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, MapPin, GraduationCap, Briefcase, Handshake, Cloud, Cpu, Headset }
 const Icon = ({ name, ...p }) => { const C = ICONS[name] || Sparkles; return <C aria-hidden="true" {...p} /> }
 const isExternal = (href) => href.startsWith('http')
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' }
@@ -59,8 +59,10 @@ function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/95">
       <motion.div style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" aria-hidden="true" />
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#home" className="flex items-center gap-2 text-lg font-bold text-white" aria-label={`${PROFILE.name} — home`}>
-          <span aria-hidden="true" className="size-2 rounded-sm bg-accent" />{PROFILE.name}
+        <a href="#home" className="flex items-center gap-2.5 text-white" aria-label={`${COMPANY.name} — home`}>
+          <img src={COMPANY.mark} width="40" height="32" alt="" className="h-8 w-auto" />
+          <span className="text-lg font-extrabold tracking-wide">NOVIQO</span>
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.3em] text-zinc-400 lg:inline">Technologies</span>
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {items.map((l) => (
@@ -119,7 +121,7 @@ function AgentDiagram() {
           </g>
         ))}
       </svg>
-      <figcaption className="mt-3 border-t border-line pt-3 font-mono text-[11px] text-zinc-500">Simplified architecture of my AI E-Commerce Store Manager: LangGraph, LangChain, Shopify.</figcaption>
+      <figcaption className="mt-3 border-t border-line pt-3 font-mono text-[11px] text-zinc-500">Founder project: simplified architecture of the AI E-Commerce Store Manager (LangGraph, LangChain, Shopify).</figcaption>
     </figure>
   )
 }
@@ -127,6 +129,7 @@ function AgentDiagram() {
 function Hero() {
   const social = [
     { Ic: LinkedInIcon, label: 'LinkedIn', href: PROFILE.linkedin, color: BRAND.LinkedIn },
+    { Ic: GithubIcon, label: 'GitHub', href: PROFILE.github, color: BRAND.GitHub },
     { Ic: GmailIcon, label: 'Email', href: `mailto:${PROFILE.email}`, color: BRAND.Email },
   ]
   return (
@@ -134,16 +137,17 @@ function Hero() {
       <div className="aurora absolute inset-0" aria-hidden="true" /><div className="grid-bg absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          {PROFILE.openToWork && <p className="chip inline-flex items-center gap-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />Open to work and freelance projects</p>}
-          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="mt-6 tracking-tight">
-            <span className="block text-5xl leading-[1.02] text-white sm:text-6xl lg:text-7xl">{HERO.headline}<span className="sr-only"> — </span></span>
-            <span className="mt-4 block text-2xl font-semibold text-accent-2 sm:text-3xl">{HERO.headlineRest}</span>
+          {PROFILE.openToWork && <p className="chip inline-flex items-center gap-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />Open to new projects</p>}
+          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="mt-6">
+            <img src={COMPANY.logo} width="986" height="247" fetchPriority="high" decoding="async" alt={HERO.headline} className="h-auto w-full max-w-[34rem]" />
+            <span className="sr-only"> — {HERO.headlineRest}</span>
           </motion.h1>
-          <p className="mt-6 max-w-xl text-lg text-zinc-400">{HERO.support}</p>
+          <p className="mt-7 max-w-xl text-2xl font-semibold leading-snug text-white sm:text-3xl">{HERO.lead}</p>
+          <p className="mt-4 max-w-xl text-lg text-zinc-400">{HERO.support}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">Explore My Projects</a>
-            <a href={PROFILE.github} {...NEW_TAB} className="btn btn-ghost"><GithubIcon size={16} aria-hidden="true" />View GitHub<span className="sr-only"> (opens in a new tab)</span></a>
-            <a href="#contact" className="btn btn-ghost">Contact Me</a>
+            <a href="#services" className="btn btn-primary">Our Services</a>
+            <a href="#projects" className="btn btn-ghost">View Our Work</a>
+            <a href="#contact" className="btn btn-ghost">Contact Us</a>
           </div>
           <ul aria-label="Social links" className="mt-8 flex flex-wrap items-center gap-2">
             {social.map(({ Ic, label, href, color }) => (
@@ -158,51 +162,68 @@ function Hero() {
         </div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="card p-5 sm:p-6">
           <div className="flex items-center gap-4 border-b border-line pb-5">
-            <img src={profileImg} width="470" height="470" fetchPriority="high" decoding="async" alt={`${PROFILE.name}, ${PROFILE.title}, based in Faisalabad, Pakistan`} className="size-16 shrink-0 rounded-full border border-line object-cover object-top" />
+            <img src={profileImg} width="470" height="470" decoding="async" alt={`${PROFILE.name}, founder of ${COMPANY.name}`} className="size-16 shrink-0 rounded-full border border-line object-cover object-top" />
             <div className="min-w-0">
+              <p className="text-sm font-semibold text-accent-2">Founder</p>
               <p className="text-lg font-semibold text-white">{PROFILE.name}</p>
-              <p className="text-sm text-zinc-400">{PROFILE.title}</p>
+              <p className="text-sm text-zinc-400">{COMPANY.founderTitle}</p>
             </div>
           </div>
           <AgentDiagram />
-          <ul aria-label="Core technologies" className="mt-5 flex flex-wrap gap-2">{HERO.badges.map((b) => <li key={b} className="chip">{b}</li>)}</ul>
+          <ul aria-label="Founder core technologies" className="mt-5 flex flex-wrap gap-2">{HERO.badges.map((b) => <li key={b} className="chip">{b}</li>)}</ul>
         </motion.div>
       </div>
     </section>
   )
 }
 
-/* ---------- about ---------- */
-const ABOUT_LABELS = ['Who I am', 'What I build', 'Where I am heading']
+/* ---------- services ---------- */
+const Services = () => (
+  <Section id="services" eyebrow="Services" title="IT and technology solutions." wide
+    intro="Five service areas, from building the product to automating, running and advising on it.">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {COMPANY_SERVICES.map((sv) => (
+        <li key={sv.key} className="card lift flex flex-col p-6">
+          <span className="grid size-11 place-items-center rounded-lg border border-line bg-ink text-accent"><Icon name={sv.icon} size={22} /></span>
+          <h3 className="mt-4 text-lg font-semibold text-white">{sv.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">{sv.description}</p>
+          {sv.stack.length > 0 && <ul aria-label={`${sv.title} technologies`} className="mt-4 flex flex-wrap gap-2">{sv.stack.map((t) => <li key={t} className="chip">{t}</li>)}</ul>}
+          {sv.links.length > 0 && <ul aria-label={`${sv.title} service pages`} className="mt-3 text-sm">{sv.links.map((l) => <li key={l.href}><a href={l.href} className="inline-block py-1.5 text-accent-2 underline underline-offset-4 hover:text-white">{l.label}</a></li>)}</ul>}
+        </li>
+      ))}
+      <li className="flex flex-col justify-between rounded-xl border border-dashed border-line p-6">
+        <div>
+          <h3 className="text-lg font-semibold text-white">Not sure where to start?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">Tell NOVIQO what you are trying to achieve and get a straight answer on what fits.</p>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"><a href="#contact" className="btn btn-primary">Contact Us</a><a href="/services" className="text-sm text-accent-2 underline underline-offset-4 hover:text-white">All service pages</a></div>
+      </li>
+    </ul>
+  </Section>
+)
+
+/* ---------- about the company ---------- */
 const About = () => (
-  <Section id="about" eyebrow="About" title="A student building toward AI and data engineering.">
-    <div className="space-y-8">
-      <div className="space-y-6">
-        {ABOUT.intro.map((p, i) => (
-          <div key={i} className="grid gap-2 border-t border-line pt-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-            <h3 className="text-sm font-semibold text-zinc-300">{ABOUT_LABELS[i]}</h3>
-            <p className="text-base leading-relaxed text-zinc-400 sm:text-lg">{p}</p>
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="card p-6">
-          <h3 className="text-lg font-semibold text-white">At a glance</h3>
-          <ul className="mt-4 space-y-3">{ABOUT.highlights.map((h) => <li key={h.text} className="flex items-start gap-3 text-sm text-zinc-300"><Icon name={h.icon} size={18} className="mt-0.5 shrink-0 text-accent" />{h.text}</li>)}</ul>
-        </div>
-        <div className="card p-6">
-          <h3 className="text-lg font-semibold text-white">Technical interests</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">{ABOUT.interests.map((i) => <li key={i} className="chip">{i}</li>)}</ul>
-        </div>
-      </div>
-    </div>
+  <Section id="about" eyebrow="About" title="About NOVIQO Technologies.">
+    <p className="text-base leading-relaxed text-zinc-400 sm:text-lg">
+      NOVIQO Technologies is an IT and technology solutions company founded by {PROFILE.name}. It offers web development, cloud solutions, AI &amp; automation, data solutions and IT consulting.
+    </p>
+    <h3 className="mt-10 text-lg font-semibold text-white">{COMPANY.tagline}</h3>
+    <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {COMPANY_PRINCIPLES.map((p) => (
+        <li key={p.key} className="card p-5">
+          <h4 className="font-semibold text-accent-2">{p.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">{p.text}</p>
+        </li>
+      ))}
+    </ul>
   </Section>
 )
 
 /* ---------- skills: established vs currently learning ---------- */
 const Skills = () => (
-  <Section id="skills" eyebrow="Skills" title="What I use, and what I'm learning." wide
-    intro="Solid tags are skills I have used in the projects below. Dashed tags are technologies I am currently learning.">
+  <Section id="skills" eyebrow="Technology" title="Technology and skills." wide
+    intro="Solid tags are technologies already used in the projects above. Dashed tags are technologies currently being learned.">
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {SKILL_GROUPS.map((g) => (
         <li key={g.key}>
@@ -294,8 +315,8 @@ function Projects() {
   const sorted = [...PROJECTS].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
   const tier = (t) => sorted.filter((p) => p.tier === t)
   return (
-    <Section id="projects" eyebrow="Projects" title="Projects I have built." wide
-      intro="Each project lists the problem it solves, how I solved it, the technologies used and where to see it.">
+    <Section id="projects" eyebrow="Work" title="Selected work." wide
+      intro="Projects built by founder Usman Ghazanfar. Each lists the problem it solves, how it was solved, the technologies used and where to see it.">
       <h3 className="text-xl font-semibold text-white">Featured projects</h3>
       <div className="mt-5 grid grid-cols-1 gap-5">{tier('featured').map((p) => <ProjectCard key={p.key} p={p} featured />)}</div>
 
@@ -306,7 +327,7 @@ function Projects() {
       <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">{tier('other').map((p) => <ProjectCard key={p.key} p={p} />)}</div>
 
       <h3 className="mt-14 text-xl font-semibold text-white">Planned projects</h3>
-      <p className="mt-2 max-w-2xl text-sm text-zinc-400">These are planned, not completed. They follow the database and big data skills I am currently learning.</p>
+      <p className="mt-2 max-w-2xl text-sm text-zinc-400">These are planned, not completed. They follow the database and big data technologies currently being learned.</p>
       <ul className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         {PLANNED_PROJECTS.map((p) => (
           <li key={p.key} className="rounded-xl border border-dashed border-line p-5">
@@ -328,24 +349,49 @@ const Entry = ({ t, label }) => (
     <h3 className="mt-2 text-xl font-semibold text-white">{t.title}</h3>
     <p className="text-sm text-zinc-500">{t.place}</p>
     {label && <h4 className="mt-5 text-xs font-semibold text-zinc-300">{label}</h4>}
-    <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-zinc-300 sm:grid-cols-2">{t.bullets.map((b) => <li key={b} className="flex items-start gap-2"><Check size={14} aria-hidden="true" className="mt-1 shrink-0 text-accent" />{b}</li>)}</ul>
+    <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-zinc-300">{t.bullets.map((b) => <li key={b} className="flex items-start gap-2"><Check size={14} aria-hidden="true" className="mt-1 shrink-0 text-accent" />{b}</li>)}</ul>
   </li>
 )
-const Education = () => (
-  <Section id="education" eyebrow="Education" title="What I'm studying.">
-    <ul className="space-y-5">
-      {EDUCATION.map((t) => <Entry key={t.key} t={t} label="Coursework areas" />)}
-    </ul>
-  </Section>
-)
-const Experience = () => (
-  <Section id="experience" eyebrow="Experience" title="Where I work.">
-    <ul className="space-y-5">{EXPERIENCE.map((t) => <Entry key={t.key} t={t} />)}</ul>
+const ABOUT_LABELS = ['Who I am', 'What I build', 'Where I am heading']
+const Founder = () => (
+  <Section id="founder" eyebrow="Founder" title="Meet the founder." wide>
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
+      <div>
+        <img src={profileImg} width="470" height="470" loading="lazy" decoding="async" alt={`${PROFILE.name}, founder of ${COMPANY.name}`} className="aspect-square w-48 rounded-2xl border border-line object-cover object-top lg:w-full" />
+        <p className="mt-4 text-xl font-semibold text-white">{PROFILE.name}</p>
+        <p className="text-sm text-accent-2">{COMPANY.founderTitle}</p>
+        <p className="mt-1 text-sm text-zinc-500">{PROFILE.title}</p>
+      </div>
+      <div className="space-y-8">
+        <div className="space-y-6">
+          {ABOUT.intro.map((p, i) => (
+            <div key={i} className="grid gap-2 border-t border-line pt-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <h3 className="text-sm font-semibold text-zinc-300">{ABOUT_LABELS[i]}</h3>
+              <p className="text-base leading-relaxed text-zinc-400">{p}</p>
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="card p-6">
+            <h3 className="text-lg font-semibold text-white">At a glance</h3>
+            <ul className="mt-4 space-y-3">{ABOUT.highlights.map((h) => <li key={h.text} className="flex items-start gap-3 text-sm text-zinc-300"><Icon name={h.icon} size={18} className="mt-0.5 shrink-0 text-accent" />{h.text}</li>)}</ul>
+          </div>
+          <div className="card p-6">
+            <h3 className="text-lg font-semibold text-white">Technical interests</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">{ABOUT.interests.map((i) => <li key={i} className="chip">{i}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2">
+      <div><h3 className="text-xl font-semibold text-white">Education</h3><ul className="mt-5 space-y-5">{EDUCATION.map((t) => <Entry key={t.key} t={t} label="Coursework areas" />)}</ul></div>
+      <div><h3 className="text-xl font-semibold text-white">Experience</h3><ul className="mt-5 space-y-5">{EXPERIENCE.map((t) => <Entry key={t.key} t={t} />)}</ul></div>
+    </div>
   </Section>
 )
 
 /* ---------- contact ---------- */
-const PROJECT_TYPES = ['AI or machine learning project', 'AI agents or automation', 'Database or data engineering', 'Job or collaboration opportunity', 'Something else']
+const PROJECT_TYPES = [...COMPANY_SERVICES.map((sv) => sv.title), 'Something else']
 // Set VITE_CONTACT_ENDPOINT (e.g. a Formspree form URL) to send messages straight from the page. Without it the form
 // opens WhatsApp with the message filled in, so it works with zero backend.
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT
@@ -365,7 +411,7 @@ function Contact() {
   const summary = useRef(null)
   const set = (k) => (e) => setF((v) => ({ ...v, [k]: e.target.value }))
   const blur = (k) => () => setErrs((v) => ({ ...v, [k]: validate(f)[k] }))
-  const text = () => [`Name: ${f.name}`, ...(f.email.trim() ? [`Email: ${f.email}`] : []), `Topic: ${f.type}`, '', 'Message:', f.message].join('\n')
+  const text = () => [`Name: ${f.name}`, ...(f.email.trim() ? [`Email: ${f.email}`] : []), `Service: ${f.type}`, '', 'Message:', f.message].join('\n')
   const fail = (e) => { setErrs(e); requestAnimationFrame(() => summary.current?.focus()) }
   const submit = async (ev) => {
     ev.preventDefault()
@@ -396,10 +442,10 @@ function Contact() {
   ]
   const errList = Object.entries(errs).filter(([, v]) => v)
   return (
-    <Section id="contact" eyebrow="Contact" title="Let's connect." wide>
+    <Section id="contact" eyebrow="Contact" title="Let's work together." wide>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="text-lg text-zinc-400">I am open to work and collaboration on AI, machine learning and data projects. Email is the fastest way to reach me.</p>
+          <p className="text-lg text-zinc-400">Tell NOVIQO what you need. Email is the fastest way to reach the founder.</p>
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {links.map(({ Ic, label, value, href, color }) => (
               <li key={label}>
@@ -414,7 +460,7 @@ function Contact() {
           </ul>
         </div>
         <form onSubmit={submit} noValidate className="card space-y-5 p-6 sm:p-8" aria-labelledby="cf-title">
-          <h3 id="cf-title" className="text-2xl font-semibold text-white">Send me a message</h3>
+          <h3 id="cf-title" className="text-2xl font-semibold text-white">Send a message</h3>
           {errList.length > 0 && (
             <div ref={summary} tabIndex={-1} role="alert" aria-labelledby="cf-err-title" className="rounded-xl border border-red-400/60 bg-red-400/5 p-4 text-sm">
               <p id="cf-err-title" className="font-medium text-white">Please fix {errList.length === 1 ? 'this' : 'these'}:</p>
@@ -427,10 +473,10 @@ function Contact() {
           <div><label htmlFor="cf-email" className="text-sm font-medium text-white">Email{!ENDPOINT && <span className="font-normal text-zinc-500"> (optional)</span>}</label>
             <input id="cf-email" name="email" type="email" autoComplete="email" required={!!ENDPOINT} aria-invalid={!!errs.email} aria-describedby={errs.email ? 'cf-email-e' : undefined} value={f.email} onChange={set('email')} onBlur={blur('email')} className={fieldCls(errs.email)} />
             {errs.email && <p id="cf-email-e" className="mt-1.5 text-sm text-red-300">{errs.email}</p>}</div>
-          <div><label htmlFor="cf-type" className="text-sm font-medium text-white">Topic</label>
+          <div><label htmlFor="cf-type" className="text-sm font-medium text-white">Service</label>
             <select id="cf-type" name="type" value={f.type} onChange={set('type')} className={fieldCls(false)}>{PROJECT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</select></div>
           <div><label htmlFor="cf-message" className="text-sm font-medium text-white">Message</label>
-            <textarea id="cf-message" name="message" rows={5} required aria-invalid={!!errs.message} aria-describedby={errs.message ? 'cf-message-e' : 'cf-message-h'} value={f.message} onChange={set('message')} onBlur={blur('message')} placeholder="What would you like to talk about?" className={fieldCls(errs.message)} />
+            <textarea id="cf-message" name="message" rows={5} required aria-invalid={!!errs.message} aria-describedby={errs.message ? 'cf-message-e' : 'cf-message-h'} value={f.message} onChange={set('message')} onBlur={blur('message')} placeholder="What do you need, and by when?" className={fieldCls(errs.message)} />
             {errs.message ? <p id="cf-message-e" className="mt-1.5 text-sm text-red-300">{errs.message}</p> : <p id="cf-message-h" className="mt-1.5 text-xs text-zinc-500">A few sentences is plenty.</p>}</div>
           <div aria-hidden="true" className="absolute -left-[9999px]"><label>Leave this empty<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" value={f._gotcha} onChange={set('_gotcha')} /></label></div>
           <div className="flex flex-wrap gap-3">
@@ -465,9 +511,9 @@ function Footer() {
       <footer className="border-t border-line text-sm text-zinc-500">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xl font-semibold text-white">{PROFILE.name}</p>
-            <p className="mt-1 text-zinc-400">{PROFILE.title} · {PROFILE.location}</p>
-            <p className="mt-3 leading-relaxed">AI, machine learning and data projects built with Python.</p>
+            <img src={COMPANY.logo} width="986" height="247" loading="lazy" decoding="async" alt={COMPANY.name} className="h-auto w-48" />
+            <p className="mt-4 text-zinc-400">{COMPANY.tagline}</p>
+            <p className="mt-2 leading-relaxed">Founded by {PROFILE.name} · {PROFILE.location}</p>
             <ul className="mt-4 flex gap-4"><li><a href={PROFILE.linkedin} {...NEW_TAB} className="hover:text-white">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li><li><a href={PROFILE.github} {...NEW_TAB} className="hover:text-white">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li><li><a href={PROFILE.fiverr} {...NEW_TAB} className="hover:text-white">Fiverr<span className="sr-only"> (opens in a new tab)</span></a></li></ul>
           </div>
           <nav aria-label="Sections">
@@ -483,15 +529,15 @@ function Footer() {
               <li><a href="/contact" className="hover:text-white">Contact</a></li>
             </ul>
           </nav>
-          <nav aria-label="Freelance services">
-            <h2 className={head}>Freelance services</h2>
+          <nav aria-label="Web and automation services">
+            <h2 className={head}>Web &amp; automation services</h2>
             <ul className="mt-4 space-y-2">
               <li><a href="/services" className="hover:text-white">All services</a></li>
               {SITE.globalPages.slice(0, 4).map((s) => <li key={s.slug}><a href={`/${s.slug}`} className="hover:text-white">{s.label}</a></li>)}
             </ul>
           </nav>
         </div>
-        <p className="border-t border-line py-6 text-center">© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location} · Built with React, Vite and Tailwind CSS</p>
+        <p className="border-t border-line py-6 text-center">© {new Date().getFullYear()} {COMPANY.name} · Founded by {PROFILE.name} · {PROFILE.location}</p>
       </footer>
       <AnimatePresence>
         {show && (
@@ -510,7 +556,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none"><Hero /><About /><Skills /><Projects /><Education /><Experience /><Contact /></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Hero /><Services /><Projects /><Skills /><About /><Founder /><Contact /></main>
       <Footer />
     </MotionConfig>
   )

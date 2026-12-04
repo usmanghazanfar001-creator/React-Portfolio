@@ -92,7 +92,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(205 215 240 / 0.22) transpare
 }
 
 /* Performance: skip layout/paint work for sections far below the fold until the visitor scrolls near them. */
-#skills, #projects, #education, #experience, #contact {
+#services, #projects, #skills, #about, #founder, #contact {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }

@@ -6,6 +6,16 @@ Fill them from Google Keyword Planner (free with a Google Ads account) or Semrus
 
 Rule used to avoid keyword cannibalisation: **one primary keyword per page**; supporting keywords only appear on the page where they fit naturally.
 
+## Home page and brand (NOVIQO Technologies)
+
+| Page | Primary keyword | Supporting keywords | Volume | Difficulty |
+| --- | --- | --- | --- | --- |
+| `/` | noviqo technologies | noviqo, it solutions company, technology solutions company, web development, ai and automation, data solutions, it consulting | TODO | TODO |
+
+Brand queries to own (type them into Google once the site is indexed and check you hold results 1 to 3 plus a knowledge panel over time):
+`noviqo`, `noviqo technologies`, `noviqo technologies founder`, `usman ghazanfar noviqo`.
+Keep the spelling "NOVIQO Technologies" identical everywhere (site, LinkedIn, Google Business Profile, directories).
+
 ## Service pages (commercial / transactional intent)
 
 | Page | Primary keyword | Supporting keywords | Volume | Difficulty |

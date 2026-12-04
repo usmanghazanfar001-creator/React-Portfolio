@@ -12,7 +12,7 @@ export const NEW_SERVICE_PAGES = [
     serviceName: 'AI Chatbot Development',
     nav: 'AI Chatbot Development',
     blurb: 'Chatbots that answer from your approved content and hand over to a person.',
-    metaTitle: 'AI Chatbot Development Services | Usman Ghazanfar',
+    metaTitle: 'AI Chatbot Development Services | NOVIQO',
     metaDescription:
       'AI chatbot development for websites and support: answers from your own content, safe handover to a person, built with LangChain. Free consultation.',
     areaServed: areaWorldwide,
@@ -79,7 +79,7 @@ export const NEW_SERVICE_PAGES = [
     serviceName: 'Technical SEO Services',
     nav: 'Technical SEO Services',
     blurb: 'Audits and fixes for crawling, indexing, speed and structured data.',
-    metaTitle: 'Technical SEO Services & Audit | Usman Ghazanfar',
+    metaTitle: 'Technical SEO Services & Audit | NOVIQO',
     metaDescription:
       'Technical SEO and website SEO audits: crawling, indexing, speed, structured data and fixes for React and Next.js sites. Free consultation.',
     areaServed: areaWorldwide,
@@ -153,9 +153,9 @@ export const NEW_SERVICE_PAGES = [
     serviceName: 'Shopify Store Development and Setup',
     nav: 'Shopify Store Development',
     blurb: 'Stores set up to sell: products, payments, shipping, SEO basics and automation.',
-    metaTitle: 'Shopify Store Development & Setup | Usman Ghazanfar',
+    metaTitle: 'Shopify Store Development & Setup | NOVIQO',
     metaDescription:
-      'Shopify store development and setup: products, payments, shipping, SEO basics and automation, ready to sell. Free consultation with Usman Ghazanfar.',
+      'Shopify store development and setup: products, payments, shipping, SEO basics and automation, ready to sell. Free consultation with NOVIQO Technologies.',
     areaServed: areaWorldwide,
     eyebrow: 'Shopify stores',
     h1: 'Shopify Store Development and Setup for New and Growing Brands',

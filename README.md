@@ -8,6 +8,16 @@ Stack: React 19 · Vite · Tailwind CSS v4 · Motion · Lucide · self-hosted va
 
 All content (profile, skills, projects, education, experience) lives in `src/data/content.js`. Edit it there.
 
+### NOVIQO Technologies (company site)
+
+The home page is the company site for NOVIQO Technologies, with the portfolio owner shown as founder.
+
+- Company identity, the five service areas and the Innovate · Automate · Grow principles: `COMPANY`, `COMPANY_SERVICES`, `COMPANY_PRINCIPLES` in `src/data/content.js`.
+- Logo files live in `public/brand/` (`noviqo-logo.webp` full lockup, `noviqo-mark.webp` symbol). Favicons, `icon-192/512.png`, `apple-touch-icon.png` and `og-image.jpg` are generated from the NOVIQO brand sheet.
+- Domain: set `SITE_URL` (for example `https://noviqo.com`) in Vercel environment variables to move the whole site to a new domain. It defaults to `https://usmanghazanfar.vercel.app`.
+- Do not add a founding year, team size, client count or registration details until they are real. The site states none of them.
+- The older `/services/...`, `/portfolio`, `/blog`, `/about` and `/contact` pages are kept and now carry the NOVIQO header, footer and company schema.
+
 ### Content model (`src/data/content.js`)
 
 - **Skills** (`SKILL_GROUPS`): each group has `items` (skills already used in shipped projects) and `learning` (shown with a dashed "Currently learning" style). When you have used a technology in real work, move it from `learning` to `items`. Only `items` feed the JSON-LD `knowsAbout` list.

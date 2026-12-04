@@ -9,7 +9,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'AI Automation Services',
     nav: 'AI Automation Services',
     blurb: 'Replace repetitive manual work with reliable AI-driven pipelines.',
-    metaTitle: 'AI Automation Services for Business | Usman Ghazanfar',
+    metaTitle: 'AI Automation Services for Business | NOVIQO',
     metaDescription:
       'AI automation for business: remove repetitive work in lead handling, support triage, listings and reporting. Built with Python, n8n and LangChain. Free quote.',
     areaServed: areaWorldwide,
@@ -89,7 +89,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'AI Agent Development',
     nav: 'AI Agent Development',
     blurb: 'Autonomous agents built with LangChain and LangGraph, with guardrails.',
-    metaTitle: 'AI Agent Development Services | Usman Ghazanfar',
+    metaTitle: 'AI Agent Development Services | NOVIQO',
     metaDescription:
       'AI agent development with LangChain and LangGraph for research, customer support, analytics and store management. Reliable, testable and controlled.',
     areaServed: areaWorldwide,
@@ -167,7 +167,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'n8n Workflow Automation',
     nav: 'n8n Workflow Automation',
     blurb: 'Connect your apps and AI models with robust, documented n8n workflows.',
-    metaTitle: 'n8n Workflow Automation Expert | Usman Ghazanfar',
+    metaTitle: 'n8n Workflow Automation Expert | NOVIQO',
     metaDescription:
       'n8n workflow automation for business: connect apps, APIs and AI models, handle leads, orders and reports automatically. Reliable, documented. Free quote.',
     areaServed: areaWorldwide,
@@ -252,7 +252,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'Shopify Automation Services',
     nav: 'Shopify Automation Services',
     blurb: 'Automate listings, SEO, support and reports for your Shopify store.',
-    metaTitle: 'Shopify AI Automation Services | Usman Ghazanfar',
+    metaTitle: 'Shopify AI Automation Services | NOVIQO',
     metaDescription:
       'Shopify AI automation and store automation for listings, SEO, Shopify data automation and support. Safe, reviewed workflows. Get a free quote.',
     areaServed: areaWorldwide,
@@ -351,7 +351,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'Next.js Web Development',
     nav: 'React & Next.js Development',
     blurb: 'Fast, SEO-friendly websites, storefronts and web apps built with Next.js.',
-    metaTitle: 'React & Next.js Full-Stack Development | Usman Ghazanfar',
+    metaTitle: 'React & Next.js Full-Stack Development | NOVIQO',
     metaDescription:
       'Full-stack web development with React and Next.js: business websites, storefronts and SaaS apps that are fast and SEO-friendly. Free consultation.',
     areaServed: areaWorldwide,
@@ -428,7 +428,7 @@ export const GLOBAL_SERVICE_PAGES = [
     serviceName: 'Portfolio Website Design',
     nav: 'Portfolio Website Design',
     blurb: 'Modern, animated portfolio sites with case studies and personal-brand SEO.',
-    metaTitle: 'Portfolio Website Design Services | Usman Ghazanfar',
+    metaTitle: 'Portfolio Website Design Services | NOVIQO',
     metaDescription:
       'Portfolio website design for developers, designers and freelancers: animated, mobile-first sites with case studies and SEO so clients can find you.',
     areaServed: areaWorldwide,

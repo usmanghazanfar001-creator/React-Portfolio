@@ -5,10 +5,10 @@
 //   3. emits sitemap.xml (home + every generated page) with a fresh <lastmod> and robots.txt,
 //   4. statically generates the service / blog / about / contact / portfolio pages from ./site (see site/build-pages.js),
 //   5. preloads the critical latin web fonts on every page (fewer layout shifts).
-import { PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE } from './src/data/content.js'
+import { PROFILE, COMPANY, COMPANY_SERVICES, COMPANY_PRINCIPLES, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE } from './src/data/content.js'
 import { SITE, gaSnippet } from './site/config.js'
 import { buildPages } from './site/build-pages.js'
-import { businessNode, serviceNode } from './site/schema.js'
+import { businessNode, serviceNode, ids } from './site/schema.js'
 import { SERVICE_PAGES } from './site/data/services.js'
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -28,20 +28,20 @@ function fallbackHtml() {
   return `<div class="boot" aria-hidden="true"><span></span></div><div class="seo-static">
 <header><nav aria-label="Main">${NAV_LINKS.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ')} · ${[...SITE.globalPages, ...SITE.servicePages].map((s) => `<a href="/${s.slug}">${esc(s.label)}</a>`).join(' · ')} · ${SITE.featuredGuides.map((g) => `<a href="/blog/${g.slug}">${esc(g.label)}</a>`).join(' · ')} · <a href="/services">All services</a> · <a href="/portfolio">Portfolio</a> · <a href="/blog">Blog</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></nav></header>
 <main>
-<section id="home"><h1>${esc(HERO.headline)} — ${esc(HERO.headlineRest)}</h1><p>${esc(HERO.kicker)} — ${esc(PROFILE.title)} in ${esc(PROFILE.location)}</p><p>${esc(HERO.support)}</p>${ul(HERO.badges)}</section>
-<section id="about"><h2>About ${esc(PROFILE.name)}</h2>${ABOUT.intro.map((p) => `<p>${esc(p)}</p>`).join('')}${ul(ABOUT.highlights.map((h) => h.text))}<h3>Technical interests</h3>${ul(ABOUT.interests)}</section>
-<section id="skills"><h2>Skills &amp; Technologies</h2>${skills}</section>
-<section id="projects"><h2>Projects</h2>${projects}${planned}</section>
-<section id="education"><h2>Education</h2>${entries(EDUCATION, 'Coursework areas')}</section>
-<section id="experience"><h2>Experience</h2>${entries(EXPERIENCE)}</section>
-<section id="contact"><h2>Contact ${esc(PROFILE.name)}</h2><ul>
+<section id="home"><h1>${esc(HERO.headline)} — ${esc(HERO.headlineRest)}</h1><p>${esc(HERO.lead)}</p><p>${esc(HERO.support)}</p><p>${esc(COMPANY.tagline)}</p></section>
+<section id="services"><h2>Services</h2>${COMPANY_SERVICES.map((sv) => `<article><h3>${esc(sv.title)}</h3><p>${esc(sv.description)}</p>${sv.stack.length ? ul(sv.stack) : ''}${sv.links.length ? `<p>${sv.links.map((l) => link(l.href, l.label)).join(' · ')}</p>` : ''}</article>`).join('')}</section>
+<section id="projects"><h2>Selected work</h2>${projects}${planned}</section>
+<section id="skills"><h2>Technology and skills</h2>${skills}</section>
+<section id="about"><h2>About ${esc(COMPANY.name)}</h2><p>${esc(COMPANY.description)}</p>${COMPANY_PRINCIPLES.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`).join('')}</section>
+<section id="founder"><h2>Founder: ${esc(PROFILE.name)}</h2><p>${esc(COMPANY.founderTitle)}</p>${ABOUT.intro.map((p) => `<p>${esc(p)}</p>`).join('')}${ul(ABOUT.highlights.map((h) => h.text))}<h3>Technical interests</h3>${ul(ABOUT.interests)}<h3>Education</h3>${entries(EDUCATION, 'Coursework areas')}<h3>Experience</h3>${entries(EXPERIENCE)}</section>
+<section id="contact"><h2>Contact ${esc(COMPANY.name)}</h2><ul>
 <li><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></li>
 <li><a href="${esc(PROFILE.whatsappLink)}" rel="noopener">WhatsApp ${esc(PROFILE.whatsapp)}</a></li>
 <li><a href="${esc(PROFILE.linkedin)}" rel="me noopener">LinkedIn</a></li>
 <li><a href="${esc(PROFILE.github)}" rel="me noopener">GitHub</a></li>
 <li><a href="${esc(PROFILE.fiverr)}" rel="me noopener">Fiverr</a></li></ul></section>
 </main>
-<footer>© ${new Date().getFullYear()} ${esc(PROFILE.name)} · ${esc(PROFILE.location)}</footer>
+<footer>© ${new Date().getFullYear()} ${esc(COMPANY.name)} · Founded by ${esc(PROFILE.name)} · ${esc(PROFILE.location)}</footer>
 </div>`
 }
 
@@ -49,15 +49,15 @@ function jsonLd() {
   const url = PROFILE.siteUrl + '/'
   const personId = url + '#person'
   const graph = [
-    { '@type': 'WebSite', '@id': url + '#website', url, name: `${PROFILE.name} — Portfolio`, inLanguage: 'en', publisher: { '@id': personId } },
+    { '@type': 'WebSite', '@id': url + '#website', url, name: COMPANY.name, alternateName: COMPANY.shortName, inLanguage: 'en', publisher: { '@id': ids.business } },
     {
-      '@type': 'ProfilePage', '@id': url + '#profilepage', url, name: `${PROFILE.name} — ${PROFILE.title}`,
-      isPartOf: { '@id': url + '#website' }, mainEntity: { '@id': personId },
+      '@type': 'ProfilePage', '@id': url + '#profilepage', url, name: `${COMPANY.name}: IT & Technology Solutions`, description: COMPANY.description,
+      isPartOf: { '@id': url + '#website' }, mainEntity: { '@id': ids.business },
       primaryImageOfPage: { '@type': 'ImageObject', url: PROFILE.siteUrl + '/og-image.jpg', width: 1200, height: 630 },
     },
     {
       '@type': 'Person', '@id': personId, name: PROFILE.name, givenName: PROFILE.firstName, familyName: PROFILE.lastName,
-      jobTitle: PROFILE.title, url, image: PROFILE.siteUrl + '/icon-512.png', email: `mailto:${PROFILE.email}`,
+      jobTitle: COMPANY.founderTitle, worksFor: { '@id': ids.business }, url, email: `mailto:${PROFILE.email}`,
       description: PROFILE.tagline,
       address: { '@type': 'PostalAddress', addressLocality: 'Faisalabad', addressRegion: 'Punjab', addressCountry: 'PK' },
       knowsAbout: [...new Set(SKILL_GROUPS.flatMap((g) => g.items))],
@@ -67,7 +67,7 @@ function jsonLd() {
     businessNode({ withCatalog: true }), // ProfessionalService (LocalBusiness) — areaServed Sharjah, Dubai, UAE; see site/schema.js
     ...SERVICE_PAGES.map(serviceNode), // one Service entity per landing page
     {
-      '@type': 'ItemList', '@id': url + '#projects', name: 'Selected projects',
+      '@type': 'ItemList', '@id': url + '#projects', name: 'Selected work',
       itemListElement: PROJECTS.map((p, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: { '@type': 'CreativeWork', name: p.title, description: p.description, keywords: p.tags.join(', '), creator: { '@id': personId }, ...(p.link ? { url: p.link } : {}) },

@@ -1,0 +1,21 @@
+# NOVIQO Technologies
+
+> NOVIQO Technologies is an IT and technology solutions company founded by Usman Ghazanfar. Tagline: Innovate · Automate · Grow.
+
+## What NOVIQO offers
+- Web Development
+- Cloud Solutions
+- AI & Automation (AI agents, LLM-powered applications, workflow automation)
+- Data Solutions
+- IT Consulting
+
+## Founder
+- Usman Ghazanfar, Founder of NOVIQO Technologies. Based in Faisalabad, Pakistan. Pursuing an Associate Degree in Artificial Intelligence (ADP-AI).
+
+## Key pages
+- Home: /
+- Services: /services
+- Portfolio and case studies: /portfolio
+- About: /about
+- Blog: /blog
+- Contact: /contact

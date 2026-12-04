@@ -82,11 +82,11 @@ ${s.bullets ? ul(s.bullets) : ''}
   return `${pageHeader({
     crumbs: [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }],
     eyebrow: 'About',
-    h1: 'About Usman Ghazanfar, AI Engineer & Data Enthusiast',
+    h1: 'About NOVIQO Technologies and Founder Usman Ghazanfar',
     lead: 'I build fast, search-friendly websites and AI-powered automation for businesses worldwide, including clients in Sharjah, Dubai and across the UAE.',
   })}
 <div class="mx-auto max-w-4xl px-5">
-${img ? `<img src="${img}" width="470" height="470" alt="Portrait of Usman Ghazanfar, web designer and developer" decoding="async" fetchpriority="high" class="mt-2 size-40 rounded-full border-4 border-ink object-cover object-top sm:size-48" />` : ''}
+${img ? `<img src="${img}" width="470" height="470" alt="Portrait of Usman Ghazanfar, founder of NOVIQO Technologies" decoding="async" fetchpriority="high" class="mt-2 size-40 rounded-full border-4 border-ink object-cover object-top sm:size-48" />` : ''}
 ${sections}
 </div>
 ${testimonialsSection()}
@@ -103,7 +103,7 @@ function contactBody() {
   return `${pageHeader({
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }],
     eyebrow: 'Contact',
-    h1: 'Contact Usman Ghazanfar for a Web Design Quote',
+    h1: 'Contact NOVIQO Technologies for a Quote',
     lead: 'Tell me about your business and your project. I will reply with questions, ideas and a clear plan for AI automation, web development, e-commerce or SEO. I am based in Faisalabad, Pakistan, and work with clients across Pakistan, the UAE and internationally.',
   })}
 <div class="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 lg:grid-cols-[1.3fr_1fr]">
@@ -171,8 +171,8 @@ const contactScript = `
 export const trustPages = (assets) => [
   {
     path: '/portfolio',
-    title: 'AI & Software Projects, Case Studies | Usman Ghazanfar',
-    description: 'AI, automation and web projects by Usman Ghazanfar, each with the problem solved, the solution built and the technologies used.',
+    title: 'AI & Software Projects, Case Studies | NOVIQO',
+    description: 'AI, automation and web projects by NOVIQO founder Usman Ghazanfar, each with the problem solved, the solution built and the technologies used.',
     body: portfolioBody(),
     schema: [
       {
@@ -195,17 +195,17 @@ export const trustPages = (assets) => [
   },
   {
     path: '/about',
-    title: 'About Usman Ghazanfar | AI Engineer & Data Enthusiast',
-    description: 'Usman Ghazanfar is an AI engineering student in Pakistan building AI agents, machine learning and data projects, and taking on freelance work.',
+    title: 'About NOVIQO Technologies | Founder Usman Ghazanfar',
+    description: 'NOVIQO Technologies is an IT and technology solutions company founded by Usman Ghazanfar, an AI engineering student in Pakistan.',
     body: aboutBody(assets),
-    schema: [{ '@type': 'AboutPage', '@id': abs('/about') + '#page', url: abs('/about'), name: 'About Usman Ghazanfar', mainEntity: { '@id': ids.person } }, personNode()],
+    schema: [{ '@type': 'AboutPage', '@id': abs('/about') + '#page', url: abs('/about'), name: 'About NOVIQO Technologies', mainEntity: { '@id': ids.business } }, personNode()],
   },
   {
     path: '/contact',
-    title: 'Contact Usman Ghazanfar | Web Design Quote, UAE',
-    description: 'Request a web design, e-commerce, WordPress or redesign quote for your Sharjah or UAE business. Email, WhatsApp or use the contact form.',
+    title: 'Contact NOVIQO Technologies | Get a Quote',
+    description: 'Contact NOVIQO Technologies about web development, cloud solutions, AI & automation, data solutions or IT consulting. Email, WhatsApp or the form.',
     body: contactBody(),
     scripts: contactScript,
-    schema: [{ '@type': 'ContactPage', '@id': abs('/contact') + '#page', url: abs('/contact'), name: 'Contact Usman Ghazanfar', about: { '@id': ids.business } }],
+    schema: [{ '@type': 'ContactPage', '@id': abs('/contact') + '#page', url: abs('/contact'), name: 'Contact NOVIQO Technologies', about: { '@id': ids.business } }],
   },
 ]

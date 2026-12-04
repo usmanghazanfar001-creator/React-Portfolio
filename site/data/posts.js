@@ -143,7 +143,7 @@ const UAE_POSTS = [
   {
     slug: 'web-design-trends-in-the-uae',
     title: 'Web Design Trends in the UAE for 2026',
-    metaTitle: 'Web Design Trends in the UAE for 2026 | Usman Ghazanfar',
+    metaTitle: 'Web Design Trends in the UAE for 2026 | NOVIQO',
     metaDescription:
       'Eight web design trends shaping UAE websites in 2026: bilingual Arabic layouts, mobile speed, WhatsApp-led conversion, AI features and more.',
     published: '2026-10-17',
