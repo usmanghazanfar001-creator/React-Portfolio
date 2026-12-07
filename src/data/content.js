@@ -195,11 +195,11 @@ export const PROJECTS = [
     featured: 5,
     tags: ['Next.js', 'E-commerce', 'UI/UX'],
     description:
-      'A premium online storefront for a Lahore-based textile and suiting brand, with shop, collections, gallery and fabric videos.',
+      'Online storefront for a Lahore-based textile and suiting brand, with shop, collections, gallery and fabric videos.',
     problem:
-      'A Pakistani fabric brand needed an elegant online presence where customers could browse suiting by category and color, see the fabric in motion, and get help choosing.',
+      'A Pakistani fabric brand needed customers to browse suiting by category and color, see the fabric in motion and get help choosing.',
     solution:
-      'Designed and built a modern Next.js storefront with a shop, curated collections, a photo gallery and fabric videos, plus customer accounts, cart, order tracking and a WhatsApp button for personal fabric advice.',
+      'Built a Next.js storefront with curated collections, a photo gallery, fabric videos, customer accounts, cart and order tracking, plus a WhatsApp button for personal fabric advice.',
     features: ['Shop & curated collections', 'Gallery and fabric videos', 'Cart, accounts & order tracking', 'WhatsApp fabric-advice contact'],
     link: 'https://ma-fabrics.vercel.app/',
     linkLabel: 'View Project',
@@ -219,12 +219,17 @@ export const PROJECTS = [
     featured: 4,
     tags: ['Web Development', 'SEO', 'UI/UX'],
     description:
-      'A full real estate listing website featuring property search, detailed listing pages, and a clean, conversion-focused UI.',
+      'Real estate listing website with property search and detailed listing pages.',
     problem:
       'Property seekers needed a fast, clear way to search and browse real estate listings online.',
     solution:
-      'Designed and developed a full real estate listing website with property search, detailed listing pages, and a clean, conversion-focused UI — applying SEO best practices to improve search visibility from launch.',
-    features: ['Property search', 'Detailed listing pages', 'Conversion-focused UI', 'SEO optimized from launch'],
+      'Designed and developed the full listing website: property search, detailed listing pages and a clean, easy-to-scan UI, with SEO best practices applied from launch.',
+    features: [
+      'Property search',
+      'Detailed listing pages',
+      'Clean, easy-to-scan UI',
+      'SEO optimized from launch',
+    ],
     link: 'https://hussnainestateadvisor.com/',
     linkLabel: 'View Project',
     linkType: 'demo',
@@ -243,11 +248,11 @@ export const PROJECTS = [
     featured: 3,
     tags: ['Python', 'Flask', 'SQLite'],
     description:
-      'A full-stack educational web application covering logic, sets, relations, functions, combinatorics and number theory.',
+      'Full-stack educational web app for practicing discrete mathematics with instant feedback.',
     problem:
       'Students needed an accessible tool to practice and verify discrete mathematics problems with instant feedback.',
     solution:
-      'Built a full-stack educational web application using Python, Flask and SQLite, covering logic, sets, relations, functions, combinatorics and number theory — with quizzes, PDF export and an admin dashboard.',
+      'Built with Python, Flask and SQLite. Covers logic, sets, relations, functions, combinatorics and number theory, with quizzes, PDF export and an admin dashboard.',
     features: ['Logic, sets & relations solvers', 'Combinatorics & number theory', 'Quizzes with PDF export', 'Admin dashboard'],
     link: 'https://descretiq.online/',
     linkLabel: 'View Project',
@@ -267,11 +272,11 @@ export const PROJECTS = [
     featured: 2,
     tags: ['AI', 'Roman Urdu', 'Captions', 'Subtitles'],
     description:
-      'AI-powered Roman Urdu captions and subtitles for Pakistani creators. Describe a topic or upload a video, and Lafzaly writes the hook, caption, call to action and hashtags the way your audience actually talks.',
+      'AI captions and subtitles in natural Roman Urdu for Pakistani creators.',
     problem:
       'Pakistani creators need captions and subtitles that sound the way their audience really speaks, in Roman Urdu mixed with English, not stiff word-for-word translations.',
     solution:
-      'Built Lafzaly, a web app that writes hooks, captions, CTAs and hashtags in natural Roman Urdu, Urdu or English from a topic, and turns an uploaded video or voice note into timestamped, editable subtitles with animated caption styles. It is tuned for Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn and X.',
+      'Built a web app that writes hooks, captions, CTAs and hashtags in Roman Urdu, Urdu or English from a topic, and turns an uploaded video or voice note into timestamped, editable subtitles with animated caption styles. Tuned for Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn and X.',
     features: [
       'Roman Urdu, Urdu and English output',
       'Text-to-caption and video-to-subtitle workflows',
@@ -297,11 +302,11 @@ export const PROJECTS = [
     featured: 7,
     tags: ['OpenAI', 'n8n', 'AI Agents', 'Python'],
     description:
-      'AI development and automation: OpenAI integration, AI chatbots and agents, n8n and workflow automation, and custom AI solutions built with Python, Node.js and the ChatGPT API.',
+      'AI development and automation: OpenAI integrations, chatbots and agents, and n8n workflows.',
     problem:
       'Businesses and creators have ideas for AI features and automations but need them designed, built and connected to the tools they already use.',
     solution:
-      'I design and build AI solutions end to end: OpenAI and ChatGPT API integrations, chatbots and agents, and workflow automations in n8n, Make or Zapier.',
+      'End-to-end AI solutions: OpenAI and ChatGPT API integrations, chatbots and agents, and workflow automations in n8n, Make or Zapier.',
     features: ['OpenAI integration', 'AI chatbots & agents', 'n8n and workflow automation', 'Custom AI solutions'],
     link: `${PROFILE.siteUrl}/services/ai-automation`,
     linkLabel: 'View service',
@@ -325,7 +330,7 @@ export const PROJECTS = [
     problem:
       'People need a quick, clear way to check accurate weather for any city without signing up or wading through clutter.',
     solution:
-      'Built WeatherIQ, a responsive Next.js weather app powered by WeatherAPI.com. Users can search any city, region, country or postal code, or use their location, and see current conditions, hourly and daily forecasts and air quality — with light/dark themes and °C/°F units.',
+      'Built a responsive Next.js app on WeatherAPI.com. Search any city, region, country or postal code, or use your location, for current conditions, hourly and daily forecasts and air quality, with light/dark themes and °C/°F units.',
     features: [
       'Search by city, region, country or postal code',
       'Current conditions, hourly & daily forecasts',
@@ -351,11 +356,11 @@ export const PROJECTS = [
     featured: 1,
     tags: ['LangChain', 'LangGraph', 'AI Agents', 'Shopify'],
     description:
-      'An AI-powered e-commerce automation platform orchestrating specialized agents across a Shopify store.',
+      'AI-powered e-commerce automation platform that coordinates specialized agents across a Shopify store.',
     problem:
-      'Online store owners spend significant manual effort on product research, SEO, listings, support and analytics.',
+      'Store owners spend significant manual effort on product research, SEO, listings, support and analytics.',
     solution:
-      'Built an AI-powered e-commerce automation platform using LangGraph and LangChain to orchestrate specialized agents for product research, SEO, listing generation, customer support, analytics and Shopify store management.',
+      'Built with LangGraph and LangChain: specialized agents handle product research, SEO, listing generation, customer support, analytics and Shopify store management.',
     features: ['Multi-agent orchestration', 'Automated SEO & listings', 'AI customer support', 'Store analytics'],
     link: 'https://github.com/usmanghazanfar001-creator/AI-E-Commerce-Store-Manager',
     linkLabel: 'GitHub Repository',
@@ -374,12 +379,15 @@ export const PROJECTS = [
     filters: ['AI & Automation', 'E-commerce'],
     tags: ['Shopify', 'AI Automation'],
     description:
-      'An AI-powered Shopify management system that automates repetitive e-commerce operations.',
+      'AI-powered Shopify management system that automates repetitive store operations.',
     problem:
-      'Repetitive Shopify store operations were consuming time that could go toward growth.',
+      'Repetitive Shopify store operations consumed time that could go toward growth.',
     solution:
-      'Designed an AI-powered Shopify management system to automate repetitive e-commerce operations, reduce manual work, and help store owners manage their businesses more efficiently.',
-    features: ['Automated store operations', 'Reduced manual workload', 'Efficiency-focused workflows'],
+      'Designed an AI-powered system that automates repetitive store operations and reduces manual work for store owners.',
+    features: [
+      'Automated store operations',
+      'Reduced manual workload',
+    ],
     link: null,
     linkLabel: null,
     linkType: null,
