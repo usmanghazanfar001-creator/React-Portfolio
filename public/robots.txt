@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://usmanghazanfar.vercel.app/sitemap.xml

@@ -7,9 +7,7 @@ export const PROFILE = {
   lastName: 'Ghazanfar',
   title: 'AI Engineer & Data Enthusiast',
   location: 'Faisalabad, Pakistan',
-  // Canonical origin. When NOVIQO gets its own domain, set SITE_URL in Vercel (e.g. https://noviqo.com) and redeploy:
-  // canonicals, sitemap, robots, Open Graph and JSON-LD all follow it. No trailing slash.
-  siteUrl: ((typeof process !== 'undefined' && process.env && process.env.SITE_URL) || 'https://usmanghazanfar.vercel.app').replace(/\/+$/, ''),
+  siteUrl: 'https://usmanghazanfar.vercel.app',
   tagline:
     'Building intelligent applications, AI-powered systems and data-driven solutions using Python, Machine Learning, Generative AI and modern database technologies.',
   email: 'Usmanghazanfar100@gmail.com',
@@ -24,35 +22,27 @@ export const PROFILE = {
   openToWork: true,
 };
 
-// Hero copy. The h1 is the NOVIQO logo (with alt text) plus a screen-reader suffix: "NOVIQO Technologies — IT & Technology Solutions".
 export const HERO = {
-  kicker: 'IT & technology solutions',
-  headline: 'NOVIQO Technologies',
-  headlineRest: 'IT & Technology Solutions',
-  lead: 'IT and technology solutions to innovate, automate and grow.',
-  support:
-    'NOVIQO Technologies delivers web development, cloud solutions, AI & automation, data solutions and IT consulting. Founded and led by Usman Ghazanfar.',
+  lead: 'I build AI-powered applications and data-driven solutions.',
+  support: 'AI engineering student in Faisalabad, working with Python, Generative AI, agents and the web.',
   badges: ['Python', 'Machine Learning', 'Generative AI', 'AI Agents', 'LangGraph', 'SQL'],
 };
 
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#projects', label: 'Work' },
-  { href: '#skills', label: 'Technology' },
   { href: '#about', label: 'About' },
-  { href: '#founder', label: 'Founder' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Work' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export const ABOUT = {
   intro: [
-    "I'm Usman Ghazanfar, founder of NOVIQO Technologies, based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
+    "I'm Usman Ghazanfar, an AI engineering student based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
     "I'm developing practical skills in Python, AI and Machine Learning, and I enjoy turning them into working software: a LangGraph multi-agent store manager, an AI caption generator for Roman Urdu creators and a Flask learning app for discrete mathematics.",
     "I'm now expanding into Database Administration and Big Data Engineering. My goal is to become an AI and Data Engineering professional.",
   ],
   highlights: [
-    { icon: 'Briefcase', text: 'Founder of NOVIQO Technologies' },
     { icon: 'GraduationCap', text: 'Associate Degree in Artificial Intelligence (ADP-AI), expected 2027' },
     { icon: 'MapPin', text: 'Based in Faisalabad, Pakistan' },
     { icon: 'Briefcase', text: 'Working at SKILL SIDER' },
@@ -181,6 +171,27 @@ export const SERVICES = [
 ];
 
 export const PROJECTS = [
+  {"key": "aria-assistant", "tier": "featured", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Ecommerece-AI-AGENT", "flow": ["Chat request", "Intent classification", "Tool-calling agent"], "title": "Aria – AI E-commerce Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 1.2, "tags": ["FastAPI", "LangChain", "LangGraph", "React", "TypeScript", "Docker"], "description": "Full-stack store with an AI shopping assistant.", "problem": "Finding, comparing and tracking products takes many manual steps.", "solution": "A LangGraph agent that uses product, cart and order data to answer chat requests.", "features": ["Product search and comparison", "Cart and order tools", "JWT authentication", "Docker Compose deployment"]},
+  {"key": "voice-assistant", "tier": "featured", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/NOVIQO-VA", "flow": ["Voice or text", "Tools", "Reply"], "title": "AI Voice & Chat Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 1.5, "tags": ["Python", "FastAPI", "SQLAlchemy"], "description": "Assistant with voice and text conversations and built-in tools (MVP).", "problem": "Everyday tasks are spread across separate apps.", "solution": "One assistant that calls tools for calculations, notes, timers and weather.", "features": ["Tool calling", "Conversation history and search", "Short-term context", "Unit conversion and web search"]},
+  {"key": "focusquest", "tier": "supporting", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/FocusQuest", "flow": ["Task", "Focus session", "Rewards"], "title": "FocusQuest – Gamified Study App", "category": "Web", "kind": "Project", "filters": [], "featured": 6.6, "tags": ["Productivity", "Gamification"], "description": "Study and productivity app that rewards tasks and focus sessions.", "problem": "Staying focused while studying is hard.", "solution": "Turns tasks and focus sessions into XP, coins, levels and streaks.", "features": ["Tasks and focus sessions", "XP, coins and levels", "Streaks and achievements", "Rewards"]},
+  {"key": "elevvo-python", "tier": "other", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Elevvo-Internship-", "flow": ["Files and data", "Python scripts", "Organised output"], "title": "Python Automation – Elevvo Internship", "category": "Automation", "kind": "Project", "filters": [], "featured": 8, "tags": ["Python"], "description": "Python tasks completed for the Elevvo internship.", "problem": "Repetitive file, stock and job-search work is slow by hand.", "solution": "Three small tools: a file organizer, an inventory system and a job scraper.", "features": ["Automated file organizer", "Inventory management system", "Job scraper"]},
+  {
+    key: 'pubg-stats-hub',
+    tier: 'supporting',
+    demo: null,
+    github: 'https://github.com/usmanghazanfar001-creator/PUBG-Stats-Hub',
+    flow: ['Search player', 'PUBG Developer API', 'Stats dashboard'],
+    title: 'PUBG Stats Hub – Player Statistics Dashboard',
+    category: 'Web',
+    kind: 'Web App',
+    filters: ['Web Development'],
+    featured: 6.5,
+    tags: ['HTML', 'PUBG Developer API'],
+    description: 'Live PUBG player statistics dashboard powered by the official PUBG Developer API.',
+    problem: 'Players want to check their performance numbers in one place.',
+    solution: 'A dashboard where you search for a player and view their key and seasonal stats.',
+    features: ['Player search', 'K/D ratio and win rate', 'Average damage and chicken dinners', 'Matches played and seasonal stats'],
+  },
   {
     key: 'ma-fabrics',
     tier: 'supporting',
@@ -238,7 +249,7 @@ export const PROJECTS = [
     key: 'discrete-solver',
     tier: 'featured',
     demo: 'https://descretiq.online/',
-    github: null,
+    github: 'https://github.com/usmanghazanfar001-creator/discrete_math_calculator',
     flow: ['Logic, sets, relations', 'Flask + SQLite', 'Quizzes & PDF export', 'Admin dashboard'],
     badge: 'Case — Flask',
     title: 'Descretiq – Discrete Mathematics Calculator',
@@ -262,7 +273,7 @@ export const PROJECTS = [
     key: 'lafzaly',
     tier: 'featured',
     demo: 'https://lafzaly.xyz/',
-    github: null,
+    github: 'https://github.com/usmanghazanfar001-creator/lafzaly',
     flow: ['Topic or video', 'Roman Urdu AI', 'Hook, caption & hashtags', 'SRT / VTT / MP4 export'],
     badge: 'Case — AI Web App',
     title: 'Lafzaly – Roman Urdu Caption Generator',
@@ -316,7 +327,7 @@ export const PROJECTS = [
     key: 'weatheriq',
     tier: 'supporting',
     demo: 'https://weathercatch.vercel.app/',
-    github: null,
+    github: 'https://github.com/usmanghazanfar001-creator/WeatherIQ',
     flow: ['City or location', 'WeatherAPI.com', 'Forecast & air quality'],
     badge: 'Case — Weather App',
     title: 'WeatherIQ – Weather Forecast Web App',
@@ -447,69 +458,3 @@ export const WHY_WORK = [
 
 export const EDUCATION = TIMELINE.filter((t) => t.type === 'education');
 export const EXPERIENCE = TIMELINE.filter((t) => t.type === 'experience');
-
-// ---------------------------------------------------------------------------
-// NOVIQO Technologies: company identity. The brand sheet (logo, tagline, five service areas) is the source.
-// Nothing here states a founding year, team size, client count or registration: add those only when they are real.
-export const COMPANY = {
-  name: 'NOVIQO Technologies',
-  shortName: 'NOVIQO',
-  tagline: 'Innovate · Automate · Grow',
-  founder: PROFILE.name,
-  founderTitle: 'Founder, NOVIQO Technologies',
-  description:
-    'NOVIQO Technologies delivers web development, cloud solutions, AI & automation, data solutions and IT consulting. Founded by Usman Ghazanfar.',
-  logo: '/brand/noviqo-logo.webp',
-  mark: '/brand/noviqo-mark.webp',
-};
-
-// `stack` lists only technologies already used in the founder's projects (see SKILL_GROUPS `items`).
-export const COMPANY_SERVICES = [
-  {
-    key: 'web-development',
-    title: 'Web Development',
-    icon: 'Code2',
-    description: 'Fast, responsive websites and web applications, from company sites to custom tools.',
-    stack: ['React', 'Next.js', 'Flask', 'Tailwind CSS'],
-    links: [{ label: 'React & Next.js development', href: '/services/react-nextjs-development' }, { label: 'Web design in Sharjah', href: '/services/web-design-sharjah' }],
-  },
-  {
-    key: 'cloud-solutions',
-    title: 'Cloud Solutions',
-    icon: 'Cloud',
-    description: 'Cloud hosting and deployment for web applications and services, with version control and automated deploys.',
-    stack: ['Vercel', 'GitHub'],
-    links: [],
-  },
-  {
-    key: 'ai-automation',
-    title: 'AI & Automation',
-    icon: 'Cpu',
-    description: 'AI agents, LLM-powered applications and workflow automation that replace repetitive manual work.',
-    stack: ['LangGraph', 'LangChain', 'OpenAI API', 'n8n'],
-    links: [{ label: 'AI automation services', href: '/services/ai-automation' }, { label: 'AI agent development', href: '/services/ai-agent-development' }, { label: 'n8n workflow automation', href: '/services/n8n-automation' }],
-  },
-  {
-    key: 'data-solutions',
-    title: 'Data Solutions',
-    icon: 'Database',
-    description: 'Data analysis and database solutions that turn raw data into something a business can use.',
-    stack: ['Python', 'SQL (SQLite)', 'Data Analysis'],
-    links: [],
-  },
-  {
-    key: 'it-consulting',
-    title: 'IT Consulting',
-    icon: 'Headset',
-    description: 'Practical guidance on choosing, planning and adopting the right technology for your business.',
-    stack: [],
-    links: [{ label: 'Technical SEO services', href: '/services/technical-seo' }],
-  },
-];
-
-// Principles from the tagline "Innovate · Automate · Grow".
-export const COMPANY_PRINCIPLES = [
-  { key: 'innovate', title: 'Innovate', text: 'Applying modern tools such as AI and machine learning to real business problems.' },
-  { key: 'automate', title: 'Automate', text: 'Replacing repetitive manual work with AI agents and workflow automation.' },
-  { key: 'grow', title: 'Grow', text: 'Building software and data foundations that can scale with a business.' },
-];
