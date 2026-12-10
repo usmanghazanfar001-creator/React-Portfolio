@@ -58,7 +58,7 @@ function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/95">
       <motion.div style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" aria-hidden="true" />
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#home" className="text-lg font-extrabold tracking-wide text-white">{PROFILE.name}</a>
+        <a href="#home" className="text-white"><span className="block text-lg font-extrabold leading-tight">{PROFILE.name}</span><span className="block text-xs text-accent-2">{PROFILE.title}</span></a>
         <ul className="hidden items-center gap-1 md:flex">
           {items.map((l) => (
             <li key={l.href}>
