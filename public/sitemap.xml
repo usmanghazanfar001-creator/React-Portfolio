@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://usmanghazanfar.vercel.app/</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/what-are-ai-agents</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/rag-explained</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/how-to-start-learning-ai</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/what-is-a-data-pipeline</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/text-to-sql-explained</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/batch-vs-streaming</loc></url>
 </urlset>
