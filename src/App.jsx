@@ -5,7 +5,7 @@ import {
   Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, GraduationCap, Briefcase, Handshake, Cloud, Cpu, Headset,
 } from 'lucide-react'
 import {
-  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, PLANNED_PROJECTS, EDUCATION, EXPERIENCE,
+  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, EDUCATION, EXPERIENCE,
 } from './data/content'
 import profileImg from './assets/images/profile.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
@@ -43,7 +43,7 @@ function Navbar() {
   const { scrollYProgress } = useScroll()
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    NAV_LINKS.forEach(({ href }) => { const el = document.querySelector(href); el && io.observe(el) })
+    NAV_LINKS.forEach(({ href }) => { const el = href.startsWith('#') && document.querySelector(href); el && io.observe(el) })
     return () => io.disconnect()
   }, [])
   useEffect(() => {
@@ -218,10 +218,11 @@ function MiniFlow({ steps }) {
 }
 
 function ProjectLinks({ p }) {
-  if (!p.demo && !p.github) return null
+  if (!p.demo && !p.github && !p.caseStudy) return null
   return (
     <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
       {p.demo && <a href={p.demo} {...NEW_TAB} className="btn btn-primary">Live demo<span className="sr-only"> for {p.title} (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>}
+      {p.caseStudy && <a href={p.caseStudy} className={`btn ${p.demo || p.github ? 'btn-ghost' : 'btn-primary'}`}>Case study<span className="sr-only"> for {p.title}</span><ArrowUpRight size={15} aria-hidden="true" /></a>}
       {p.github && <a href={p.github} {...NEW_TAB} className={`btn ${p.demo ? 'btn-ghost' : 'btn-primary'}`}><GithubIcon size={15} aria-hidden="true" />GitHub<span className="sr-only"> repository for {p.title} (opens in a new tab)</span></a>}
     </div>
   )
@@ -258,8 +259,33 @@ function ProjectCard({ p, featured }) {
   )
 }
 
+function DataAI() {
+  return (
+    <Section id="data-ai" eyebrow="Data & AI Engineering" title="Data & AI engineering projects." wide
+      intro="The pipelines and AI systems I am building next. Each card shows its real status; results are added only when the work is finished.">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {DATA_ENGINEERING.map((p) => (
+          <li key={p.key} className="card flex flex-col p-5">
+            <img src={`/posters/${p.key}.webp`} width="1200" height="900" loading="lazy" decoding="async" alt={`Poster for ${p.title}: ${p.tags.join(', ')}. Status: ${p.status}.`} className="mb-5 aspect-[4/3] w-full rounded-xl border border-line object-cover" />
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-accent-2"><span aria-hidden="true" className={`size-2 rounded-full ${p.status === 'In Progress' ? 'bg-accent' : 'border border-accent-2'}`} />Status: {p.status}</p>
+            <h3 className="mt-2 text-lg font-semibold text-white">{p.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">{p.problem}</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
+            <p className="mt-4 text-sm text-zinc-400"><span className="font-semibold text-white">Results: </span>{p.results || 'To be added when finished.'}</p>
+            <div className="mt-auto pt-4">
+              {p.github
+                ? <a href={p.github} {...NEW_TAB} className="btn btn-ghost"><GithubIcon size={15} aria-hidden="true" />GitHub<span className="sr-only"> repository for {p.title} (opens in a new tab)</span></a>
+                : <p className="text-sm text-zinc-500">Repository coming soon</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
 function Projects() {
-  const sorted = [...PROJECTS].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
+  const sorted = PROJECTS.filter((p) => !p.hidden).sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
   const tier = (t) => sorted.filter((p) => p.tier === t)
   return (
     <Section id="projects" eyebrow="Work" title="Selected work." wide
@@ -267,23 +293,9 @@ function Projects() {
       <h3 className="text-xl font-semibold text-white">Featured projects</h3>
       <div className="mt-5 grid grid-cols-1 gap-5">{tier('featured').map((p) => <ProjectCard key={p.key} p={p} featured />)}</div>
 
-      <h3 className="mt-14 text-xl font-semibold text-white">Supporting projects</h3>
+      <h3 className="mt-14 text-xl font-semibold text-white">Data & automation projects</h3>
       <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">{tier('supporting').map((p) => <ProjectCard key={p.key} p={p} />)}</div>
 
-      <h3 className="mt-14 text-xl font-semibold text-white">Earlier work</h3>
-      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">{tier('other').map((p) => <ProjectCard key={p.key} p={p} />)}</div>
-
-      <h3 className="mt-14 text-xl font-semibold text-white">Planned projects</h3>
-      <p className="mt-2 max-w-2xl text-sm text-zinc-400">These are planned, not completed. They follow the database and big data technologies currently being learned.</p>
-      <ul className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {PLANNED_PROJECTS.map((p) => (
-          <li key={p.key} className="rounded-xl border border-dashed border-line p-5">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-accent-2"><span aria-hidden="true" className="size-1.5 rounded-full border border-accent-2" />{p.status}</p>
-            <h4 className="mt-2 text-lg font-semibold text-white">{p.title}</h4>
-            <p className="mt-2 text-sm text-zinc-500">Details will be added when development begins.</p>
-          </li>
-        ))}
-      </ul>
     </Section>
   )
 }
@@ -484,7 +496,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none"><Hero /><About /><Skills /><Projects /><Contact /></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Hero /><DataAI /><About /><Skills /><Projects /><Contact /></main>
       <Footer />
     </MotionConfig>
   )

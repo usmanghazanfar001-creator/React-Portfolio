@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Traffic Intelligence: ML Traffic Prediction and Signal Optimization | Usman Ghazanfar</title>
+<meta name="description" content="University project: Random Forest traffic forecasting and signal timing optimization with a Genetic Algorithm and PSO, tested in a simulator on synthetic data.">
+<link rel="canonical" href="https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Smart Traffic Intelligence: ML Traffic Prediction and Signal Optimization">
+<meta property="og:description" content="University project: Random Forest traffic forecasting and signal timing optimization with a Genetic Algorithm and PSO, tested in a simulator on synthetic data.">
+<meta property="og:url" content="https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence">
+<meta property="og:image" content="https://usmanghazanfar.vercel.app/projects/media/traffic-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Smart Traffic Intelligence", "description": "University project: Random Forest traffic forecasting and signal timing optimization with a Genetic Algorithm and PSO, tested in a simulator on synthetic data.", "url": "https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence", "author": [{"@type": "Person", "name": "Usman Ghazanfar", "url": "https://usmanghazanfar.vercel.app/"}, {"@type": "Person", "name": "Arman Butt"}]}</script>
+<style>video{max-width:100%;height:auto;border-radius:12px;border:1px solid #1d2a4d}figure{margin:1.5rem 0}body{margin:0;background:#0a1020;color:#c3cce0;font:1.05rem/1.7 system-ui,sans-serif}header,main,footer{max-width:44rem;margin:auto;padding:1rem 1.25rem}h1,h2{color:#fff;line-height:1.25}a{color:#8dbbff}nav a{margin-right:1rem}img{max-width:100%;height:auto;border-radius:12px;border:1px solid #1d2a4d}figcaption{font-size:.9rem;color:#a9b4cc}.lead{font-size:1.2rem;color:#fff}.flow{list-style:none;padding:0}.flow li{background:#12204a;border:1px solid #3d8bff;border-radius:10px;padding:.5rem .9rem;margin:0 0 .6rem}.flow li+li::before{content:"\2193";display:block;color:#8dbbff;margin:-.2rem 0 .3rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.chips li{border:1px solid #1d2a4d;border-radius:999px;padding:.15rem .75rem;font-size:.9rem}</style>
+</head>
+<body>
+<header><nav aria-label="Main"><a href="/">Usman Ghazanfar</a><a href="/#projects">Projects</a><a href="/blog">Blog</a></nav></header>
+<main>
+<h1>Smart Traffic Intelligence</h1>
+<p class="lead">ML-based traffic prediction and signal optimization using evolutionary computation.</p>
+<p><small>University project (Evolutionary Computation course) by Usman Ghazanfar and Arman Butt. All results come from simulation on synthetic data.</small></p>
+<figure id="demo"><video controls muted playsinline preload="none" poster="/projects/media/traffic-poster.webp" width="1280" height="582" aria-label="Demo video of the Smart Traffic Intelligence dashboard, without audio"><source src="/projects/media/traffic-demo.mp4" type="video/mp4"><p>Your browser cannot play this video.</p></video><figcaption>Demo video (about 1 minute, no audio): dashboard overview, animated traffic simulation and ML predictions.</figcaption></figure>
+<h2 id="overview">Overview</h2>
+<p>A full-stack web app that forecasts intersection traffic with a Random Forest and tunes traffic-signal timings with a Genetic Algorithm and Particle Swarm Optimization. Every candidate timing is scored by running a traffic simulation and compared fairly against fixed-time and Webster baselines.</p>
+<p><strong>Problem:</strong> fixed signal timings waste green time when traffic is uneven or changes through the day.</p>
+<p><strong>Solution:</strong> a Random Forest forecasts hourly vehicle counts for north, south, east and west. A from-scratch Genetic Algorithm and Particle Swarm Optimization then choose green times, scored by a discrete-time four-way intersection simulation.</p>
+<p><strong>Fair testing:</strong> identical random traffic streams for every method, with separate training and evaluation seeds.</p>
+<h2 id="features">Features</h2>
+<ul><li>Nine dashboard pages: Overview, Traffic Simulation, ML Predictions, GA, PSO, Algorithm Comparison, Experiment History, Dataset Management and Settings.</li><li>Animated intersection with traffic lights and queues.</li><li>CSV upload, charts, and CSV, JSON and PNG export.</li><li>Flask REST API, SQLite persistence and input validation.</li><li>A pytest suite of 145 passing tests.</li></ul>
+<h3>Screenshots</h3>
+<figure><img loading="lazy" decoding="async" src="/projects/media/traffic-overview.webp" width="1280" height="582" alt="Overview dashboard with hourly traffic counts, a four-hour forecast and model R squared of 0.972"><figcaption>Overview dashboard (synthetic data).</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="/projects/media/traffic-simulation.webp" width="1280" height="582" alt="Animated four-way intersection with traffic lights, queues and green-time countdowns"><figcaption>Traffic Simulation: animated intersection with queues and signals.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="/projects/media/traffic-predictions.webp" width="1280" height="582" alt="ML Predictions page with a Random Forest forecast chart for north, south, east and west"><figcaption>ML Predictions: Random Forest hourly forecast.</figcaption></figure>
+<h2 id="how-it-works">How it works</h2>
+<ol class="flow"><li>Traffic data</li><li>Random Forest forecast</li><li>GA / PSO choose green times</li><li>Simulator scores each timing</li><li>Dashboard shows the comparison</li></ol>
+<figure><img loading="lazy" decoding="async" src="/posters/smart-traffic.webp" width="1200" height="900" alt="Diagram of the pipeline: traffic data, Random Forest, GA and PSO, simulator, dashboard"><figcaption>Pipeline diagram.</figcaption></figure>
+<h2 id="results">Results</h2>
+<p>All numbers come from simulation on synthetic data. They are not real-world validation.</p>
+<ul><li>Random Forest next-hour forecast: R&sup2; 0.972 and MAE 19.3 vehicles per hour, better than a same-hour-last-week baseline.</li><li>GA and PSO cut average wait sharply compared with an equal-split fixed timing, for example from 30.3 s to 15.3 s on a shifting-peak scenario.</li><li>Against Webster&rsquo;s method, GA and PSO only roughly matched it and did not consistently beat it.</li><li>Finding: how many traffic samples the fitness function used mattered more than a longer search.</li></ul>
+<h2 id="tech-stack">Tech stack</h2>
+<ul class="chips"><li>Python</li><li>Flask</li><li>NumPy</li><li>Pandas</li><li>scikit-learn</li><li>Joblib</li><li>SQLite</li><li>Plotly</li><li>Matplotlib</li><li>JavaScript (Canvas)</li><li>HTML5</li><li>CSS3</li><li>Pytest</li></ul>
+<h2 id="learnings">Challenges and learnings</h2>
+<ul><li>Fair comparison needed identical traffic streams and separate training and evaluation seeds, so no method got an easier test.</li><li>The fitness function&rsquo;s sample count affected results more than search length, so evaluation noise matters in evolutionary methods.</li><li>Matching Webster&rsquo;s method, rather than beating it, was an honest result worth reporting.</li></ul>
+<h2 id="limitations">Limitations</h2>
+<ul><li>Synthetic data only.</li><li>Simplified two-phase simulator.</li><li>Not calibrated or validated on real traffic.</li><li>Not intended to control real signals.</li></ul>
+<h2 id="links">Links</h2>
+<ul><li>GitHub repository: link to be added</li><li><a href="#demo">Demo video (above)</a></li><li>LinkedIn post: link to be added</li></ul>
+<p><a href="/#projects">Back to all projects</a></p>
+</main>
+<footer><p>Usman Ghazanfar, AI &amp; Data Engineer. <a href="/#contact">Get in touch</a></p></footer>
+</body>
+</html>

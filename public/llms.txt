@@ -1,21 +1,19 @@
-# NOVIQO Technologies
+# Usman Ghazanfar
 
-> NOVIQO Technologies is an IT and technology solutions company founded by Usman Ghazanfar. Tagline: Innovate · Automate · Grow.
+> AI & Data Engineer portfolio: AI, automation, data and web projects. Based in Faisalabad, Pakistan.
 
-## What NOVIQO offers
-- Web Development
-- Cloud Solutions
-- AI & Automation (AI agents, LLM-powered applications, workflow automation)
-- Data Solutions
-- IT Consulting
+## Pages
 
-## Founder
-- Usman Ghazanfar, Founder of NOVIQO Technologies. Based in Faisalabad, Pakistan. Pursuing an Associate Degree in Artificial Intelligence (ADP-AI).
+- [Portfolio](https://usmanghazanfar.vercel.app/): about, skills, projects and contact
+- [Blog](https://usmanghazanfar.vercel.app/blog): articles on AI
 
-## Key pages
-- Home: /
-- Services: /services
-- Portfolio and case studies: /portfolio
-- About: /about
-- Blog: /blog
-- Contact: /contact
+- [Smart Traffic Intelligence](https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence): ML traffic forecasting and signal optimization (university project)
+
+## Articles
+
+- [What Are AI Agents? A Beginner’s Guide](https://usmanghazanfar.vercel.app/blog/what-are-ai-agents): How AI agents differ from chatbots, how the agent loop works, and when you need one.
+- [RAG Explained: How AI Answers From Your Documents](https://usmanghazanfar.vercel.app/blog/rag-explained): Retrieval-augmented generation in plain language, with the steps and common mistakes.
+- [How to Start Learning AI: A Practical Roadmap](https://usmanghazanfar.vercel.app/blog/how-to-start-learning-ai): A simple order for learning Python, data, machine learning and Generative AI through projects.
+- [What Is a Data Pipeline? ETL vs ELT Explained](https://usmanghazanfar.vercel.app/blog/what-is-a-data-pipeline): A plain-language guide to data pipelines, ETL and ELT, with the stages every pipeline needs.
+- [Text-to-SQL: How AI Turns Questions Into Database Queries](https://usmanghazanfar.vercel.app/blog/text-to-sql-explained): How text-to-SQL agents work, where they fail, and how to test them.
+- [Batch vs Streaming: Choosing How to Process Data](https://usmanghazanfar.vercel.app/blog/batch-vs-streaming): When to process data in scheduled batches and when to process it as it arrives.

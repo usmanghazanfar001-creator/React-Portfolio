@@ -23,16 +23,18 @@ export const PROFILE = {
 };
 
 export const HERO = {
-  lead: 'I build AI-powered applications and data-driven solutions.',
-  support: 'AI engineering student in Faisalabad, working with Python, Generative AI, agents and the web.',
-  badges: ['Python', 'Machine Learning', 'Generative AI', 'AI Agents', 'LangGraph', 'SQL'],
+  lead: 'AI & Data Engineer building data pipelines and AI-powered systems.',
+  support: 'Python, SQL and LLM agents today, with Airflow, Spark and dbt next. AI student in Faisalabad, Pakistan.',
+  badges: ['Python', 'SQL', 'LLM Agents', 'LangGraph', 'Machine Learning', 'Data Engineering (learning)'],
 };
 
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
+  { href: '#data-ai', label: 'Data & AI' },
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Work' },
+  { href: '/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -40,6 +42,7 @@ export const ABOUT = {
   intro: [
     "I'm Usman Ghazanfar, an AI engineering student based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
     "I'm developing practical skills in Python, AI and Machine Learning, and I enjoy turning them into working software: a LangGraph multi-agent store manager, an AI caption generator for Roman Urdu creators and a Flask learning app for discrete mathematics.",
+    "I also take on AI development and automation work: OpenAI and ChatGPT API integrations, chatbots and agents, and workflow automation in n8n, Make or Zapier.",
     "I'm now expanding into Database Administration and Big Data Engineering. My goal is to become an AI and Data Engineering professional.",
   ],
   highlights: [
@@ -171,10 +174,28 @@ export const SERVICES = [
 ];
 
 export const PROJECTS = [
-  {"key": "aria-assistant", "tier": "featured", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Ecommerece-AI-AGENT", "flow": ["Chat request", "Intent classification", "Tool-calling agent"], "title": "Aria – AI E-commerce Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 1.2, "tags": ["FastAPI", "LangChain", "LangGraph", "React", "TypeScript", "Docker"], "description": "Full-stack store with an AI shopping assistant.", "problem": "Finding, comparing and tracking products takes many manual steps.", "solution": "A LangGraph agent that uses product, cart and order data to answer chat requests.", "features": ["Product search and comparison", "Cart and order tools", "JWT authentication", "Docker Compose deployment"]},
-  {"key": "voice-assistant", "tier": "featured", "demo": null, "github": null, "flow": ["Voice or text", "Tools", "Reply"], "title": "AI Voice & Chat Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 1.5, "tags": ["Python", "FastAPI", "SQLAlchemy"], "description": "Assistant with voice and text conversations and built-in tools (MVP).", "problem": "Everyday tasks are spread across separate apps.", "solution": "One assistant that calls tools for calculations, notes, timers and weather.", "features": ["Tool calling", "Conversation history and search", "Short-term context", "Unit conversion and web search"]},
-  {"key": "focusquest", "tier": "supporting", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/FocusQuest", "flow": ["Task", "Focus session", "Rewards"], "title": "FocusQuest – Gamified Study App", "category": "Web", "kind": "Project", "filters": [], "featured": 6.6, "tags": ["Productivity", "Gamification"], "description": "Study and productivity app that rewards tasks and focus sessions.", "problem": "Staying focused while studying is hard.", "solution": "Turns tasks and focus sessions into XP, coins, levels and streaks.", "features": ["Tasks and focus sessions", "XP, coins and levels", "Streaks and achievements", "Rewards"]},
-  {"key": "elevvo-python", "tier": "other", "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Elevvo-Internship-", "flow": ["Files and data", "Python scripts", "Organised output"], "title": "Python Automation – Elevvo Internship", "category": "Automation", "kind": "Project", "filters": [], "featured": 8, "tags": ["Python"], "description": "Python tasks completed for the Elevvo internship.", "problem": "Repetitive file, stock and job-search work is slow by hand.", "solution": "Three small tools: a file organizer, an inventory system and a job scraper.", "features": ["Automated file organizer", "Inventory management system", "Job scraper"]},
+  {
+    key: 'smart-traffic',
+    tier: 'featured',
+    demo: null,
+    github: null,
+    caseStudy: '/projects/smart-traffic-intelligence',
+    flow: ['Traffic data', 'Random Forest', 'GA / PSO', 'Simulator', 'Dashboard'],
+    title: 'Smart Traffic Intelligence',
+    category: 'AI',
+    kind: 'University Project',
+    filters: [],
+    featured: 5,
+    tags: ['Python', 'Flask', 'NumPy', 'Pandas', 'scikit-learn', 'Joblib', 'SQLite', 'Plotly', 'Matplotlib', 'JavaScript (Canvas)', 'HTML5', 'CSS3', 'Pytest'],
+    description: 'A full-stack web app that forecasts intersection traffic with a Random Forest and tunes traffic-signal timings with a Genetic Algorithm and Particle Swarm Optimization. Every candidate timing is scored by running a traffic simulation and compared fairly against fixed-time and Webster baselines.',
+    problem: 'Fixed signal timings waste green time when traffic is uneven or changes through the day.',
+    solution: 'A Random Forest forecasts hourly vehicle counts per direction, and GA and PSO choose green times that are scored by an intersection simulation. Results use synthetic data only.',
+    features: ['Hourly forecasts for north, south, east and west', 'From-scratch Genetic Algorithm and PSO', 'Nine-page dashboard with animated intersection', 'CSV upload and CSV/JSON/PNG export', 'Flask REST API with SQLite and 145 passing tests'],
+  },
+  {"key": "aria-assistant", "tier": 'featured', "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Ecommerece-AI-AGENT", "flow": ["Chat request", "Intent classification", "Tool-calling agent"], "title": "Aria – AI E-commerce Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 2, "tags": ["FastAPI", "LangChain", "LangGraph", "React", "TypeScript", "Docker"], "description": "Full-stack store with an AI shopping assistant.", "problem": "Finding, comparing and tracking products takes many manual steps.", "solution": "A LangGraph agent that uses product, cart and order data to answer chat requests.", "features": ["Product search and comparison", "Cart and order tools", "JWT authentication", "Docker Compose deployment"]},
+  {"key": "voice-assistant", "tier": 'featured', "demo": null, "github": null, "flow": ["Voice or text", "Tools", "Reply"], "title": "AI Voice & Chat Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 3, "tags": ["Python", "FastAPI", "SQLAlchemy"], "description": "Assistant with voice and text conversations and built-in tools (MVP).", "problem": "Everyday tasks are spread across separate apps.", "solution": "One assistant that calls tools for calculations, notes, timers and weather.", "features": ["Tool calling", "Conversation history and search", "Short-term context", "Unit conversion and web search"]},
+  {"key": "focusquest", "tier": 'supporting', hidden: true, "demo": null, "github": "https://github.com/usmanghazanfar001-creator/FocusQuest", "flow": ["Task", "Focus session", "Rewards"], "title": "FocusQuest – Gamified Study App", "category": "Web", "kind": "Project", "filters": [], "featured": 50, "tags": ["Productivity", "Gamification"], "description": "Study and productivity app that rewards tasks and focus sessions.", "problem": "Staying focused while studying is hard.", "solution": "Turns tasks and focus sessions into XP, coins, levels and streaks.", "features": ["Tasks and focus sessions", "XP, coins and levels", "Streaks and achievements", "Rewards"]},
+  {"key": "elevvo-python", "tier": 'supporting', "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Elevvo-Internship-", "flow": ["Files and data", "Python scripts", "Organised output"], "title": "Python Automation – Elevvo Internship", "category": "Automation", "kind": "Project", "filters": [], "featured": 12, "tags": ["Python"], "description": "Python tasks completed for the Elevvo internship.", "problem": "Repetitive file, stock and job-search work is slow by hand.", "solution": "Three small tools: a file organizer, an inventory system and a job scraper.", "features": ["Automated file organizer", "Inventory management system", "Job scraper"]},
   {
     key: 'pubg-stats-hub',
     tier: 'supporting',
@@ -185,7 +206,7 @@ export const PROJECTS = [
     category: 'Web',
     kind: 'Web App',
     filters: ['Web Development'],
-    featured: 6.5,
+    featured: 10,
     tags: ['HTML', 'PUBG Developer API'],
     description: 'Live PUBG player statistics dashboard powered by the official PUBG Developer API.',
     problem: 'Players want to check their performance numbers in one place.',
@@ -194,7 +215,7 @@ export const PROJECTS = [
   },
   {
     key: 'ma-fabrics',
-    tier: 'supporting',
+    tier: 'supporting', hidden: true,
     demo: 'https://ma-fabrics.vercel.app/',
     github: null,
     flow: ['Next.js storefront', 'Cart & accounts', 'Order tracking'],
@@ -203,7 +224,7 @@ export const PROJECTS = [
     category: 'Web',
     kind: 'E-commerce',
     filters: ['Web Development', 'E-commerce'],
-    featured: 5,
+    featured: 50,
     tags: ['Next.js', 'E-commerce', 'UI/UX'],
     description:
       'Online storefront for a Lahore-based textile and suiting brand, with shop, collections, gallery and fabric videos.',
@@ -218,7 +239,7 @@ export const PROJECTS = [
   },
   {
     key: 'real-estate',
-    tier: 'supporting',
+    tier: 'supporting', hidden: true,
     demo: 'https://hussnainestateadvisor.com/',
     github: null,
     flow: ['Property search', 'Listing pages', 'SEO from launch'],
@@ -227,7 +248,7 @@ export const PROJECTS = [
     category: 'Web',
     kind: 'Web App',
     filters: ['Web Development'],
-    featured: 4,
+    featured: 50,
     tags: ['Web Development', 'SEO', 'UI/UX'],
     description:
       'Real estate listing website with property search and detailed listing pages.',
@@ -247,7 +268,7 @@ export const PROJECTS = [
   },
   {
     key: 'discrete-solver',
-    tier: 'featured',
+    tier: 'supporting', hidden: true,
     demo: 'https://descretiq.online/',
     github: 'https://github.com/usmanghazanfar001-creator/discrete_math_calculator',
     flow: ['Logic, sets, relations', 'Flask + SQLite', 'Quizzes & PDF export', 'Admin dashboard'],
@@ -256,7 +277,7 @@ export const PROJECTS = [
     category: 'Web',
     kind: 'Education',
     filters: ['Web Development', 'Education'],
-    featured: 3,
+    featured: 50,
     tags: ['Python', 'Flask', 'SQLite'],
     description:
       'Full-stack educational web app for practicing discrete mathematics with instant feedback.',
@@ -280,7 +301,7 @@ export const PROJECTS = [
     category: 'AI',
     kind: 'AI Web App',
     filters: ['AI & Automation', 'Web Development', 'SaaS'],
-    featured: 2,
+    featured: 4,
     tags: ['AI', 'Roman Urdu', 'Captions', 'Subtitles'],
     description:
       'AI captions and subtitles in natural Roman Urdu for Pakistani creators.',
@@ -301,7 +322,7 @@ export const PROJECTS = [
   },
   {
     key: 'ai-development',
-    tier: 'other',
+    tier: 'other', hidden: true,
     demo: null,
     github: null,
     flow: ['Your idea', 'Build', 'Automate', 'Optimize'],
@@ -310,7 +331,7 @@ export const PROJECTS = [
     category: 'AI',
     kind: 'AI Service',
     filters: ['AI & Automation'],
-    featured: 7,
+    featured: 99,
     tags: ['OpenAI', 'n8n', 'AI Agents', 'Python'],
     description:
       'AI development and automation: OpenAI integrations, chatbots and agents, and n8n workflows.',
@@ -334,7 +355,7 @@ export const PROJECTS = [
     category: 'Web',
     kind: 'Web App',
     filters: ['Web Development'],
-    featured: 6,
+    featured: 11,
     tags: ['Next.js', 'Weather API', 'SEO', 'UI/UX'],
     description:
       'A fast weather web app with current conditions, hourly and daily forecasts, and air quality for locations worldwide.',
@@ -372,14 +393,14 @@ export const PROJECTS = [
       'Store owners spend significant manual effort on product research, SEO, listings, support and analytics.',
     solution:
       'Built with LangGraph and LangChain: specialized agents handle product research, SEO, listing generation, customer support, analytics and Shopify store management.',
-    features: ['Multi-agent orchestration', 'Automated SEO & listings', 'AI customer support', 'Store analytics'],
+    features: ['Multi-agent orchestration', 'Automated SEO & listings', 'AI customer support', 'Store analytics', 'Automates repetitive store operations'],
     link: 'https://github.com/usmanghazanfar001-creator/AI-E-Commerce-Store-Manager',
     linkLabel: 'GitHub Repository',
     linkType: 'github',
   },
   {
     key: 'shopify-automation',
-    tier: 'other',
+    tier: 'other', hidden: true, featured: 98,
     demo: null,
     github: null,
     flow: ['Store operations', 'AI automation', 'Less manual work'],
@@ -407,11 +428,16 @@ export const PROJECTS = [
 
 // Planned projects: placeholders only. They are NOT completed work, so they are kept out of PROJECTS,
 // the JSON-LD project list and the /portfolio page. Add real details here once development starts.
-export const PLANNED_PROJECTS = [
-  { key: 'ai-database-assistant', title: 'AI Database Assistant', status: 'Planned' },
-  { key: 'big-data-analytics', title: 'Big Data Analytics Platform', status: 'Planned' },
-  { key: 'ml-prediction-system', title: 'Machine Learning Prediction System', status: 'Planned' },
+// Data & AI engineering work. Only 'In Progress' or 'Planned' until finished. Fill `github` and `results` when real.
+export const DATA_ENGINEERING = [
+  { key: "batch-pipeline", title: "Batch Data Pipeline + Warehouse", problem: "Raw data is scattered and hard to analyse; this pipeline loads, transforms and serves it for reporting.", tags: ["Airflow", "PostgreSQL", "dbt", "Docker", "Streamlit"], status: "In Progress", github: null, results: '' },
+  { key: "text-to-sql", title: "Text-to-SQL Agent with Evaluation", problem: "Business users cannot write SQL; this agent turns questions into queries and is tested against known answers.", tags: ["LangGraph", "OpenAI", "PostgreSQL", "FastAPI"], status: "In Progress", github: null, results: '' },
+  { key: "realtime-orders", title: "Real-Time Order Pipeline", problem: "Orders need to be processed as they arrive instead of in nightly batches.", tags: ["Kafka", "Spark Structured Streaming", "PostgreSQL", "Grafana"], status: "Planned", github: null, results: '' },
+  { key: "house-price", title: "House Price Predictor (ML)", problem: "Predict property prices from their features and serve the model through an API.", tags: ["Scikit-learn", "XGBoost", "MLflow", "FastAPI"], status: "Planned", github: null, results: '' },
+  { key: "pubg-pipeline", title: "PUBG Stats Pipeline", problem: "Upgrade PUBG Stats Hub from live lookups to a scheduled pipeline that stores and models player stats.", tags: ["Airflow", "PostgreSQL", "dbt"], status: "Planned", github: "https://github.com/usmanghazanfar001-creator/PUBG-Stats-Hub", results: '' },
 ];
+
+export const PLANNED_PROJECTS = [];
 
 export const PROJECT_FILTERS = ['All', 'AI & Automation', 'Web Development', 'E-commerce', 'SaaS', 'Education'];
 

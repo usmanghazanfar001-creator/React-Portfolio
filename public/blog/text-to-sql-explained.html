@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text-to-SQL: How AI Turns Questions Into Database Queries | Usman Ghazanfar</title>
+<meta name="description" content="How text-to-SQL agents work, where they fail, and how to test them.">
+<link rel="canonical" href="https://usmanghazanfar.vercel.app/blog/text-to-sql-explained">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Text-to-SQL: How AI Turns Questions Into Database Queries">
+<meta property="og:description" content="How text-to-SQL agents work, where they fail, and how to test them.">
+<meta property="og:url" content="https://usmanghazanfar.vercel.app/blog/text-to-sql-explained">
+<meta property="og:image" content="https://usmanghazanfar.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Text-to-SQL: How AI Turns Questions Into Database Queries", "description": "How text-to-SQL agents work, where they fail, and how to test them.", "url": "https://usmanghazanfar.vercel.app/blog/text-to-sql-explained", "author": {"@type": "Person", "name": "Usman Ghazanfar", "url": "https://usmanghazanfar.vercel.app/"}, "datePublished": "2026-12-14", "image": "https://usmanghazanfar.vercel.app/og-image.jpg"}</script>
+<style>body{margin:0;background:#0a1020;color:#c3cce0;font:1.05rem/1.7 system-ui,sans-serif}header,main,footer{max-width:44rem;margin:auto;padding:1rem 1.25rem}h1,h2{color:#fff;line-height:1.25}a{color:#8dbbff}nav a{margin-right:1rem}</style>
+</head>
+<body>
+<header><nav aria-label="Main"><a href="/">Usman Ghazanfar</a><a href="/blog">Blog</a></nav></header>
+<main>
+<h1>Text-to-SQL: How AI Turns Questions Into Database Queries</h1>
+<p><small>By Usman Ghazanfar, <time datetime="2026-12-14">14 December 2026</time></small></p>
+<p>A text-to-SQL system lets someone ask "Which products sold best last month?" and get an answer from a database without writing SQL.</p>
+<h2>How it works</h2>
+<ol><li>Give the model the table and column names, with short descriptions.</li><li>The model writes a SQL query.</li><li>The system checks the query, runs it in read-only mode and returns the rows.</li><li>The model explains the result in plain language.</li></ol>
+<h2>Where it goes wrong</h2>
+<p>Models may use a column that does not exist, mix up similar tables, or write a query that runs but answers a different question. A confident wrong answer is worse than an error.</p>
+<h2>Making it safer</h2>
+<p>Use a read-only database user. Allow only SELECT statements. Limit the number of rows. Show the generated SQL next to the answer so a person can verify it.</p>
+<h2>Testing it</h2>
+<p>Write a list of questions with known correct answers, then measure how often the agent returns the right result. Rerun the list after each change to the prompt or schema. Evaluation is what separates a demo from a tool people can trust.</p>
+<h2>Read next</h2><ul><li><a href="/blog/what-are-ai-agents">What Are AI Agents? A Beginner’s Guide</a></li><li><a href="/blog/rag-explained">RAG Explained: How AI Answers From Your Documents</a></li><li><a href="/blog/how-to-start-learning-ai">How to Start Learning AI: A Practical Roadmap</a></li><li><a href="/blog/what-is-a-data-pipeline">What Is a Data Pipeline? ETL vs ELT Explained</a></li><li><a href="/blog/batch-vs-streaming">Batch vs Streaming: Choosing How to Process Data</a></li></ul>
+</main>
+<footer><p>Usman Ghazanfar, AI &amp; Data Engineer. <a href="/#contact">Get in touch</a></p></footer>
+</body>
+</html>
