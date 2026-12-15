@@ -8,6 +8,8 @@ import {
   PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, EDUCATION, EXPERIENCE,
 } from './data/content'
 import profileImg from './assets/images/profile.webp'
+import deskImg from './assets/images/portrait-desk.webp'
+import studioImg from './assets/images/portrait-studio.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
@@ -24,14 +26,14 @@ const shotFor = (key) => Object.entries(SHOTS).find(([path]) => path.split('/').
 // Editorial layout: title column on the left (desktop), content on the right. `wide` stacks them for dense content.
 const Section = ({ id, eyebrow, title, intro, wide, children }) => (
   <section id={id} aria-labelledby={`${id}-title`} className="relative mx-auto max-w-6xl px-5 py-20 sm:py-28">
-    <div className={wide ? '' : 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12'}>
+    <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={wide ? '' : 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12'}>
       <div className={wide ? 'mb-10 max-w-3xl' : 'lg:col-span-4'}>
         <p className="eyebrow">{eyebrow}</p>
         <h2 id={`${id}-title`} className="mt-4 text-3xl text-white sm:text-4xl">{title}</h2>
         {intro && <p className="mt-4 text-zinc-400">{intro}</p>}
       </div>
       <div className={wide ? '' : 'lg:col-span-8'}>{children}</div>
-    </div>
+    </motion.div>
   </section>
 )
 
@@ -129,6 +131,7 @@ function Hero() {
   ]
   return (
     <section id="home" aria-label="Introduction" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <div aria-hidden="true" className="hero-glow" />
       <div className="aurora absolute inset-0" aria-hidden="true" /><div className="grid-bg absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 lg:grid-cols-[1.15fr_1fr]">
         <div>
@@ -233,12 +236,12 @@ function ProjectCard({ p, featured }) {
   const media = (
     <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-ink">
       {src
-        ? <img src={src} width="1200" height="900" loading="lazy" decoding="async" alt={`Preview of ${p.title}`} className="size-full object-cover" />
+        ? <img src={src} width="1200" height="900" loading="lazy" decoding="async" alt={`Preview of ${p.title}`} className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         : <div className="grid size-full place-items-center p-4"><MiniFlow steps={p.flow} /></div>}
     </div>
   )
   return (
-    <article className={`card lift flex h-full ${featured ? 'flex-col gap-6 p-5 sm:p-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8' : 'flex-col p-4'}`}>
+    <article className={`group card lift flex h-full ${featured ? 'flex-col gap-6 p-5 sm:p-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8' : 'flex-col p-4'}`}>
       {media}
       <div className={`flex min-w-0 flex-1 flex-col ${featured ? '' : 'mt-5'}`}>
         <p className="text-sm font-semibold text-accent-2">{p.kind}</p>
@@ -311,11 +314,38 @@ const Entry = ({ t, label }) => (
   </li>
 )
 const ABOUT_LABELS = ['Who I am', 'What I build', 'Where I am heading']
+const PHOTOS = [
+  { src: profileImg, label: 'studio portrait', alt: PROFILE.name },
+  { src: deskImg, label: 'at the desk', alt: `${PROFILE.name} at his desk` },
+  { src: studioImg, label: 'casual portrait', alt: `${PROFILE.name} in a brown blazer` },
+]
+function PhotoGallery() {
+  const [i, setI] = useState(0)
+  return (
+    <div>
+      <div className="relative aspect-square w-48 overflow-hidden rounded-2xl border border-line bg-ink lg:w-full">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.img key={PHOTOS[i].src} src={PHOTOS[i].src} alt={PHOTOS[i].alt} width="640" height="640" loading="lazy" decoding="async"
+            initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="absolute inset-0 size-full object-cover object-top" />
+        </AnimatePresence>
+      </div>
+      <div className="mt-3 flex gap-2" role="group" aria-label="Choose a photo">
+        {PHOTOS.map((p, n) => (
+          <button key={p.label} type="button" onClick={() => setI(n)} aria-pressed={i === n} aria-label={`Show photo: ${p.label}`}
+            className={`size-12 overflow-hidden rounded-lg border transition ${i === n ? 'border-accent' : 'border-line opacity-70 hover:opacity-100'}`}>
+            <img src={p.src} alt="" width="96" height="96" loading="lazy" decoding="async" className="size-full object-cover object-top" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const About = () => (
   <Section id="about" eyebrow="About" title="About me." wide>
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
       <div>
-        <img src={profileImg} width="470" height="470" loading="lazy" decoding="async" alt={PROFILE.name} className="aspect-square w-48 rounded-2xl border border-line object-cover object-top lg:w-full" />
+        <PhotoGallery />
         <p className="mt-4 text-xl font-semibold text-white">{PROFILE.name}</p>
         <p className="text-sm text-accent-2">{PROFILE.title}</p>
       </div>
