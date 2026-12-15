@@ -174,6 +174,24 @@ export const SERVICES = [
 ];
 
 export const PROJECTS = [
+  {
+    key: 'smart-traffic',
+    tier: 'featured',
+    demo: null,
+    github: null,
+    caseStudy: '/projects/smart-traffic-intelligence',
+    flow: ['Traffic data', 'Random Forest', 'GA / PSO', 'Simulator', 'Dashboard'],
+    title: 'Smart Traffic Intelligence',
+    category: 'AI',
+    kind: 'University Project',
+    filters: [],
+    featured: 5,
+    tags: ['Python', 'Flask', 'NumPy', 'Pandas', 'scikit-learn', 'Joblib', 'SQLite', 'Plotly', 'Matplotlib', 'JavaScript (Canvas)', 'HTML5', 'CSS3', 'Pytest'],
+    description: 'A full-stack web app that forecasts intersection traffic with a Random Forest and tunes traffic-signal timings with a Genetic Algorithm and Particle Swarm Optimization. Every candidate timing is scored by running a traffic simulation and compared fairly against fixed-time and Webster baselines.',
+    problem: 'Fixed signal timings waste green time when traffic is uneven or changes through the day.',
+    solution: 'A Random Forest forecasts hourly vehicle counts per direction, and GA and PSO choose green times that are scored by an intersection simulation. Results use synthetic data only.',
+    features: ['Hourly forecasts for north, south, east and west', 'From-scratch Genetic Algorithm and PSO', 'Nine-page dashboard with animated intersection', 'CSV upload and CSV/JSON/PNG export', 'Flask REST API with SQLite and 145 passing tests'],
+  },
   {"key": "aria-assistant", "tier": 'featured', "demo": null, "github": "https://github.com/usmanghazanfar001-creator/Ecommerece-AI-AGENT", "flow": ["Chat request", "Intent classification", "Tool-calling agent"], "title": "Aria – AI E-commerce Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 2, "tags": ["FastAPI", "LangChain", "LangGraph", "React", "TypeScript", "Docker"], "description": "Full-stack store with an AI shopping assistant.", "problem": "Finding, comparing and tracking products takes many manual steps.", "solution": "A LangGraph agent that uses product, cart and order data to answer chat requests.", "features": ["Product search and comparison", "Cart and order tools", "JWT authentication", "Docker Compose deployment"]},
   {"key": "voice-assistant", "tier": 'featured', "demo": null, "github": null, "flow": ["Voice or text", "Tools", "Reply"], "title": "AI Voice & Chat Assistant", "category": "AI", "kind": "AI App", "filters": [], "featured": 3, "tags": ["Python", "FastAPI", "SQLAlchemy"], "description": "Assistant with voice and text conversations and built-in tools (MVP).", "problem": "Everyday tasks are spread across separate apps.", "solution": "One assistant that calls tools for calculations, notes, timers and weather.", "features": ["Tool calling", "Conversation history and search", "Short-term context", "Unit conversion and web search"]},
   {"key": "focusquest", "tier": 'supporting', hidden: true, "demo": null, "github": "https://github.com/usmanghazanfar001-creator/FocusQuest", "flow": ["Task", "Focus session", "Rewards"], "title": "FocusQuest – Gamified Study App", "category": "Web", "kind": "Project", "filters": [], "featured": 50, "tags": ["Productivity", "Gamification"], "description": "Study and productivity app that rewards tasks and focus sessions.", "problem": "Staying focused while studying is hard.", "solution": "Turns tasks and focus sessions into XP, coins, levels and streaks.", "features": ["Tasks and focus sessions", "XP, coins and levels", "Streaks and achievements", "Rewards"]},

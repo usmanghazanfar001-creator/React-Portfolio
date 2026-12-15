@@ -218,10 +218,11 @@ function MiniFlow({ steps }) {
 }
 
 function ProjectLinks({ p }) {
-  if (!p.demo && !p.github) return null
+  if (!p.demo && !p.github && !p.caseStudy) return null
   return (
     <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
       {p.demo && <a href={p.demo} {...NEW_TAB} className="btn btn-primary">Live demo<span className="sr-only"> for {p.title} (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>}
+      {p.caseStudy && <a href={p.caseStudy} className={`btn ${p.demo || p.github ? 'btn-ghost' : 'btn-primary'}`}>Case study<span className="sr-only"> for {p.title}</span><ArrowUpRight size={15} aria-hidden="true" /></a>}
       {p.github && <a href={p.github} {...NEW_TAB} className={`btn ${p.demo ? 'btn-ghost' : 'btn-primary'}`}><GithubIcon size={15} aria-hidden="true" />GitHub<span className="sr-only"> repository for {p.title} (opens in a new tab)</span></a>}
     </div>
   )

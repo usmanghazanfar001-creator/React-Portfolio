@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Explained: How AI Answers From Your Documents | Usman Ghazanfar</title>
+<meta name="description" content="Retrieval-augmented generation in plain language, with the steps and common mistakes.">
+<link rel="canonical" href="https://usmanghazanfar.vercel.app/blog/rag-explained">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="RAG Explained: How AI Answers From Your Documents">
+<meta property="og:description" content="Retrieval-augmented generation in plain language, with the steps and common mistakes.">
+<meta property="og:url" content="https://usmanghazanfar.vercel.app/blog/rag-explained">
+<meta property="og:image" content="https://usmanghazanfar.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG Explained: How AI Answers From Your Documents", "description": "Retrieval-augmented generation in plain language, with the steps and common mistakes.", "url": "https://usmanghazanfar.vercel.app/blog/rag-explained", "author": {"@type": "Person", "name": "Usman Ghazanfar", "url": "https://usmanghazanfar.vercel.app/"}, "datePublished": "2026-12-10", "image": "https://usmanghazanfar.vercel.app/og-image.jpg"}</script>
+<style>body{margin:0;background:#0a1020;color:#c3cce0;font:1.05rem/1.7 system-ui,sans-serif}header,main,footer{max-width:44rem;margin:auto;padding:1rem 1.25rem}h1,h2{color:#fff;line-height:1.25}a{color:#8dbbff}nav a{margin-right:1rem}</style>
+</head>
+<body>
+<header><nav aria-label="Main"><a href="/">Usman Ghazanfar</a><a href="/blog">Blog</a></nav></header>
+<main>
+<h1>RAG Explained: How AI Answers From Your Documents</h1>
+<p><small>By Usman Ghazanfar, <time datetime="2026-12-10">10 December 2026</time></small></p>
+<p>A language model does not know what is inside your private files. Retrieval-augmented generation (RAG) fetches the relevant passages first, then asks the model to answer from them.</p>
+<h2>How it works</h2>
+<ol><li>Split documents into small chunks.</li><li>Turn each chunk into an embedding, a list of numbers that captures meaning.</li><li>Store the embeddings in a vector database.</li><li>Find the chunks closest to the question.</li><li>Send those chunks and the question to the model.</li></ol>
+<h2>Common mistakes</h2>
+<p>Chunks that are too large add noise, while very small ones lose context. Messy text from scanned files hurts search. Without an instruction to admit when the answer is missing, the model may invent one.</p>
+<h2>How to check quality</h2>
+<p>Write a short list of real questions with known answers. Check whether the right passage was retrieved, then whether the reply matches it. Show sources so readers can verify. RAG reduces mistakes but does not remove them.</p>
+<h2>Read next</h2><ul><li><a href="/blog/what-are-ai-agents">What Are AI Agents? A Beginner’s Guide</a></li><li><a href="/blog/how-to-start-learning-ai">How to Start Learning AI: A Practical Roadmap</a></li><li><a href="/blog/what-is-a-data-pipeline">What Is a Data Pipeline? ETL vs ELT Explained</a></li><li><a href="/blog/text-to-sql-explained">Text-to-SQL: How AI Turns Questions Into Database Queries</a></li><li><a href="/blog/batch-vs-streaming">Batch vs Streaming: Choosing How to Process Data</a></li></ul>
+</main>
+<footer><p>Usman Ghazanfar, AI &amp; Data Engineer. <a href="/#contact">Get in touch</a></p></footer>
+</body>
+</html>
