@@ -7,9 +7,7 @@ import {
 import {
   PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, EDUCATION, EXPERIENCE,
 } from './data/content'
-import profileImg from './assets/images/profile.webp'
-import deskImg from './assets/images/portrait-desk.webp'
-import studioImg from './assets/images/portrait-studio.webp'
+import profileImg from './assets/images/portrait-desk.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
@@ -314,38 +312,11 @@ const Entry = ({ t, label }) => (
   </li>
 )
 const ABOUT_LABELS = ['Who I am', 'What I build', 'Where I am heading']
-const PHOTOS = [
-  { src: profileImg, label: 'studio portrait', alt: PROFILE.name },
-  { src: deskImg, label: 'at the desk', alt: `${PROFILE.name} at his desk` },
-  { src: studioImg, label: 'casual portrait', alt: `${PROFILE.name} in a brown blazer` },
-]
-function PhotoGallery() {
-  const [i, setI] = useState(0)
-  return (
-    <div>
-      <div className="relative aspect-square w-48 overflow-hidden rounded-2xl border border-line bg-ink lg:w-full">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.img key={PHOTOS[i].src} src={PHOTOS[i].src} alt={PHOTOS[i].alt} width="640" height="640" loading="lazy" decoding="async"
-            initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="absolute inset-0 size-full object-cover object-top" />
-        </AnimatePresence>
-      </div>
-      <div className="mt-3 flex gap-2" role="group" aria-label="Choose a photo">
-        {PHOTOS.map((p, n) => (
-          <button key={p.label} type="button" onClick={() => setI(n)} aria-pressed={i === n} aria-label={`Show photo: ${p.label}`}
-            className={`size-12 overflow-hidden rounded-lg border transition ${i === n ? 'border-accent' : 'border-line opacity-70 hover:opacity-100'}`}>
-            <img src={p.src} alt="" width="96" height="96" loading="lazy" decoding="async" className="size-full object-cover object-top" />
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 const About = () => (
   <Section id="about" eyebrow="About" title="About me." wide>
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
       <div>
-        <PhotoGallery />
+        <img src={profileImg} width="640" height="640" loading="lazy" decoding="async" alt={PROFILE.name} className="aspect-square w-48 rounded-2xl border border-line object-cover object-top lg:w-full" />
         <p className="mt-4 text-xl font-semibold text-white">{PROFILE.name}</p>
         <p className="text-sm text-accent-2">{PROFILE.title}</p>
       </div>
