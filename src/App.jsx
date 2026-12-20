@@ -9,7 +9,6 @@ import {
 } from './data/content'
 import profileImg from './assets/images/portrait-desk.webp'
 import servicesImg from './assets/services/ai-integration.webp'
-import serviceImg from './assets/images/ai-integration-banner.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
@@ -304,7 +303,10 @@ function Services() {
               </li>
             ))}
           </ul>
-          <a href="#contact" className="btn btn-primary mt-6">Discuss a project</a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#contact" className="btn btn-primary">Discuss a project</a>
+            <a href={PROFILE.fiverr} {...NEW_TAB} className="btn btn-ghost">View my Fiverr services<span className="sr-only"> (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
         </div>
       </div>
     </Section>
@@ -364,17 +366,6 @@ const About = () => (
             <h3 className="text-lg font-semibold text-white">Technical interests</h3>
             <ul className="mt-4 flex flex-wrap gap-2">{ABOUT.interests.map((i) => <li key={i} className="chip">{i}</li>)}</ul>
           </div>
-        </div>
-      </div>
-    </div>
-    <div className="card mt-14 grid grid-cols-1 items-center gap-6 overflow-hidden p-5 md:grid-cols-[1.1fr_1fr] md:gap-8 md:p-6">
-      <img src={serviceImg} width="1200" height="720" loading="lazy" decoding="async" alt="AI integration services banner: OpenAI and Claude for your app, website or business, with custom chatbots, API integration and automation" className="w-full rounded-xl border border-line" />
-      <div>
-        <h3 className="text-xl font-semibold text-white">AI integration for your app or business</h3>
-        <p className="mt-3 text-base leading-relaxed text-zinc-400">I build custom chatbots, OpenAI and Claude API integrations and workflow automation for apps, websites and businesses. Tell me what you want to build and I will suggest a clear first step.</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a href={PROFILE.fiverr} {...NEW_TAB} className="btn btn-primary">View my Fiverr services<span className="sr-only"> (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href="#contact" className="btn btn-ghost">Contact me</a>
         </div>
       </div>
     </div>
