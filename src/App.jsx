@@ -5,9 +5,10 @@ import {
   Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, GraduationCap, Briefcase, Handshake, Cloud, Cpu, Headset,
 } from 'lucide-react'
 import {
-  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, EDUCATION, EXPERIENCE,
+  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, SERVICES_OFFERED, EDUCATION, EXPERIENCE,
 } from './data/content'
 import profileImg from './assets/images/portrait-desk.webp'
+import servicesImg from './assets/services/ai-integration.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
@@ -285,6 +286,33 @@ function DataAI() {
   )
 }
 
+function Services() {
+  return (
+    <Section id="services" eyebrow="Services" title="AI integration and automation." wide
+      intro="I help apps, websites and businesses add AI and automate repetitive work.">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+        <img src={servicesImg} width="1200" height="720" loading="lazy" decoding="async"
+          alt="Banner: AI integration with OpenAI and Claude for your app, website or business. Custom chatbots, API integration and automation."
+          className="w-full rounded-2xl border border-line" />
+        <div>
+          <ul className="space-y-5">
+            {SERVICES_OFFERED.map((s) => (
+              <li key={s.key} className="card p-5">
+                <h3 className="text-lg font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.description}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#contact" className="btn btn-primary">Discuss a project</a>
+            <a href={PROFILE.fiverr} {...NEW_TAB} className="btn btn-ghost">View my Fiverr services<span className="sr-only"> (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 function Projects() {
   const sorted = PROJECTS.filter((p) => !p.hidden).sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
   const tier = (t) => sorted.filter((p) => p.tier === t)
@@ -497,7 +525,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none"><Hero /><DataAI /><About /><Skills /><Projects /><Contact /></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Hero /><DataAI /><About /><Skills /><Projects /><Services /><Contact /></main>
       <Footer />
     </MotionConfig>
   )
