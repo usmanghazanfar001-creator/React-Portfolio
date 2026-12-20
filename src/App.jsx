@@ -5,9 +5,11 @@ import {
   Code2, BrainCircuit, Sparkles, Database, Layers, Wrench, GraduationCap, Briefcase, Handshake, Cloud, Cpu, Headset,
 } from 'lucide-react'
 import {
-  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, EDUCATION, EXPERIENCE,
+  PROFILE, HERO, NAV_LINKS, ABOUT, SKILL_GROUPS, PROJECTS, DATA_ENGINEERING, SERVICES_OFFERED, EDUCATION, EXPERIENCE,
 } from './data/content'
 import profileImg from './assets/images/portrait-desk.webp'
+import servicesImg from './assets/services/ai-integration.webp'
+import serviceImg from './assets/images/ai-integration-banner.webp'
 import { GithubIcon, WhatsAppIcon, FiverrIcon, GmailIcon, LinkedInIcon } from './components/BrandIcons'
 
 const BRAND = { GitHub: '#FFFFFF', LinkedIn: '#0A66C2', Email: '#EA4335', WhatsApp: '#25D366', Fiverr: '#1DBF73' } // original brand colours
@@ -285,6 +287,30 @@ function DataAI() {
   )
 }
 
+function Services() {
+  return (
+    <Section id="services" eyebrow="Services" title="AI integration and automation." wide
+      intro="I help apps, websites and businesses add AI and automate repetitive work.">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+        <img src={servicesImg} width="1200" height="720" loading="lazy" decoding="async"
+          alt="Banner: AI integration with OpenAI and Claude for your app, website or business. Custom chatbots, API integration and automation."
+          className="w-full rounded-2xl border border-line" />
+        <div>
+          <ul className="space-y-5">
+            {SERVICES_OFFERED.map((s) => (
+              <li key={s.key} className="card p-5">
+                <h3 className="text-lg font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.description}</p>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" className="btn btn-primary mt-6">Discuss a project</a>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 function Projects() {
   const sorted = PROJECTS.filter((p) => !p.hidden).sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
   const tier = (t) => sorted.filter((p) => p.tier === t)
@@ -338,6 +364,17 @@ const About = () => (
             <h3 className="text-lg font-semibold text-white">Technical interests</h3>
             <ul className="mt-4 flex flex-wrap gap-2">{ABOUT.interests.map((i) => <li key={i} className="chip">{i}</li>)}</ul>
           </div>
+        </div>
+      </div>
+    </div>
+    <div className="card mt-14 grid grid-cols-1 items-center gap-6 overflow-hidden p-5 md:grid-cols-[1.1fr_1fr] md:gap-8 md:p-6">
+      <img src={serviceImg} width="1200" height="720" loading="lazy" decoding="async" alt="AI integration services banner: OpenAI and Claude for your app, website or business, with custom chatbots, API integration and automation" className="w-full rounded-xl border border-line" />
+      <div>
+        <h3 className="text-xl font-semibold text-white">AI integration for your app or business</h3>
+        <p className="mt-3 text-base leading-relaxed text-zinc-400">I build custom chatbots, OpenAI and Claude API integrations and workflow automation for apps, websites and businesses. Tell me what you want to build and I will suggest a clear first step.</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href={PROFILE.fiverr} {...NEW_TAB} className="btn btn-primary">View my Fiverr services<span className="sr-only"> (opens in a new tab)</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href="#contact" className="btn btn-ghost">Contact me</a>
         </div>
       </div>
     </div>
@@ -497,7 +534,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none"><Hero /><DataAI /><About /><Skills /><Projects /><Contact /></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Hero /><DataAI /><About /><Skills /><Projects /><Services /><Contact /></main>
       <Footer />
     </MotionConfig>
   )

@@ -34,6 +34,7 @@ export const NAV_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Work' },
+  { href: '#services', label: 'Services' },
   { href: '/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -484,3 +485,10 @@ export const WHY_WORK = [
 
 export const EDUCATION = TIMELINE.filter((t) => t.type === 'education');
 export const EXPERIENCE = TIMELINE.filter((t) => t.type === 'experience');
+
+// Services shown in the Services section.
+export const SERVICES_OFFERED = [
+  { key: 'chatbots', title: 'Custom chatbots', description: 'AI chatbots and assistants for your website, app or business, in the languages your customers use.' },
+  { key: 'api', title: 'API integration', description: 'Connect OpenAI and Claude to your app, website or existing tools.' },
+  { key: 'automation', title: 'Automation', description: 'AI agents and n8n workflows that handle repetitive tasks and connect your apps.' },
+];
