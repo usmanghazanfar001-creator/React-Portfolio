@@ -103,3 +103,48 @@ html { scrollbar-width: thin; scrollbar-color: rgb(205 215 240 / 0.22) transpare
 .hero-glow::before { width: 28rem; height: 28rem; left: -8rem; top: 2rem; background: var(--color-accent); animation: drift 18s ease-in-out infinite alternate; }
 .hero-glow::after { width: 24rem; height: 24rem; right: -6rem; top: 9rem; background: var(--color-accent-2); animation: drift 22s ease-in-out infinite alternate-reverse; }
 @keyframes drift { to { transform: translate3d(40px, 30px, 0) scale(1.1); } }
+
+/* ==================================================================
+   Premium polish: depth, glass cards, gradient accents, soft light.
+   ================================================================== */
+/* Page atmosphere: two faint, fixed colour washes behind everything. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 40rem at 88% 8%, rgb(61 139 255 / .08), transparent 60%),
+              radial-gradient(50rem 36rem at 4% 72%, rgb(94 224 255 / .05), transparent 60%); }
+
+/* Hero name: a light-to-blue gradient with a slow sheen. */
+.grad-name { color: var(--color-white); background: linear-gradient(110deg, #ffffff 15%, #cfe2ff 40%, #7fb2ff 62%, #ffffff 85%); background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sheen 9s linear infinite; }
+@keyframes sheen { to { background-position: -220% center; } }
+
+/* Section titles scale up smoothly; thin gradient rule between sections. */
+main h2 { font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3.1rem); }
+main > section { position: relative; }
+main > section + section::before { content: ''; position: absolute; top: 0; left: 50%; width: min(72rem, 90%); height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(141 187 255 / .28), transparent); }
+
+/* Cards: glass surface, lighter top edge, pointer spotlight, soft glow on hover. */
+.card { position: relative; isolation: isolate; background: linear-gradient(180deg, rgb(141 187 255 / .075), rgb(141 187 255 / 0) 42%), rgb(17 26 48 / .82);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 20px 40px -32px rgb(0 0 0 / .8); backdrop-filter: blur(6px);
+  transition: border-color .25s, transform .25s, box-shadow .25s; }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(61 139 255 / .16), transparent 55%); }
+.card:hover::before { opacity: 1; }
+.card:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 26px 60px -30px rgb(61 139 255 / .5); }
+
+/* Buttons: gradient fill, glow, small lift. */
+.btn { transition: transform .2s, box-shadow .2s, filter .2s, border-color .2s, background-color .2s; }
+.btn-primary { background-image: linear-gradient(135deg, #7db4ff, #3d8bff 55%, #2f78ee);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 12px 30px -12px rgb(61 139 255 / .75); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 16px 36px -12px rgb(61 139 255 / .9); }
+.btn-ghost:hover { transform: translateY(-1px); }
+
+/* Chips: a little more refined. */
+.chip { background: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .02)); }
+
+/* Photos and screenshots: soft glow and rounded edge. */
+#about img { box-shadow: 0 30px 80px -34px rgb(61 139 255 / .55); }
+.shot, #projects img, #services img { box-shadow: 0 24px 60px -36px rgb(0 0 0 / .9); }
+
+@media (prefers-reduced-motion: reduce) { .grad-name { animation: none; } }
+@media (hover: none) { .card::before { display: none; } }

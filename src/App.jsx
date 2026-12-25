@@ -136,7 +136,7 @@ function Hero() {
         <div>
           {PROFILE.openToWork && <p className="chip inline-flex items-center gap-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />Open to new projects</p>}
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="mt-6">
-            <span className="block text-5xl font-extrabold leading-tight text-white sm:text-7xl">{PROFILE.name}</span>
+            <span className="grad-name block text-5xl font-extrabold leading-tight sm:text-7xl">{PROFILE.name}</span>
           </motion.h1>
           <p className="mt-7 max-w-xl text-2xl font-semibold leading-snug text-white sm:text-3xl">{HERO.lead}</p>
           <p className="mt-4 max-w-xl text-lg text-zinc-400">{HERO.support}</p>
