@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://usmanghazanfar.vercel.app/</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/what-are-ai-agents</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/rag-explained</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/how-to-start-learning-ai</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/what-is-a-data-pipeline</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/text-to-sql-explained</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/blog/batch-vs-streaming</loc></url>
-  <url><loc>https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence</loc></url>
+  <url><loc>https://usmanghazanfar.vercel.app/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/projects/smart-traffic-intelligence</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/ai-agent-vs-chatbot-vs-automation</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/batch-vs-streaming</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/custom-ai-chatbot-cost</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/how-to-hire-an-ai-developer</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/how-to-start-learning-ai</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/n8n-automation-ideas</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/openai-vs-claude-api</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/rag-explained</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/text-to-sql-explained</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/what-are-ai-agents</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://usmanghazanfar.vercel.app/blog/what-is-a-data-pipeline</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

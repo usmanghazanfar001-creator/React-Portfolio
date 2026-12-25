@@ -17,3 +17,8 @@
 - [What Is a Data Pipeline? ETL vs ELT Explained](https://usmanghazanfar.vercel.app/blog/what-is-a-data-pipeline): A plain-language guide to data pipelines, ETL and ELT, with the stages every pipeline needs.
 - [Text-to-SQL: How AI Turns Questions Into Database Queries](https://usmanghazanfar.vercel.app/blog/text-to-sql-explained): How text-to-SQL agents work, where they fail, and how to test them.
 - [Batch vs Streaming: Choosing How to Process Data](https://usmanghazanfar.vercel.app/blog/batch-vs-streaming): When to process data in scheduled batches and when to process it as it arrives.
+- [How Much Does a Custom AI Chatbot Cost? What Affects the Price](https://usmanghazanfar.vercel.app/blog/custom-ai-chatbot-cost): The main factors that decide the price of a custom AI chatbot, and how to keep the cost under control.
+- [7 Business Tasks You Can Automate With n8n and AI](https://usmanghazanfar.vercel.app/blog/n8n-automation-ideas): Practical examples of repetitive business work that n8n workflows and AI can handle, and what to keep human.
+- [OpenAI vs Claude API: How to Choose for Your App](https://usmanghazanfar.vercel.app/blog/openai-vs-claude-api): A practical way to choose between the OpenAI and Claude APIs, based on testing instead of hype.
+- [How to Hire an AI Developer: A Buyer’s Checklist](https://usmanghazanfar.vercel.app/blog/how-to-hire-an-ai-developer): A checklist to hire an AI developer or freelancer safely, from scope and ownership to testing and costs.
+- [AI Agent vs Chatbot vs Automation: What Does Your Business Need?](https://usmanghazanfar.vercel.app/blog/ai-agent-vs-chatbot-vs-automation): The difference between a chatbot, an AI agent and a workflow automation, and how to choose the right one for your business.

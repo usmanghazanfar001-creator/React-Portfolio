@@ -492,3 +492,11 @@ export const SERVICES_OFFERED = [
   { key: 'api', title: 'API integration', description: 'Connect OpenAI and Claude to your app, website or existing tools.' },
   { key: 'automation', title: 'Automation', description: 'AI agents and n8n workflows that handle repetitive tasks and connect your apps.' },
 ];
+
+// Latest articles shown on the home page (internal links help visitors and search engines).
+export const ARTICLES = [
+  { slug: 'ai-agent-vs-chatbot-vs-automation', title: 'AI Agent vs Chatbot vs Automation: What Does Your Business Need?', description: 'The difference between the three, and how to choose.' },
+  { slug: 'custom-ai-chatbot-cost', title: 'How Much Does a Custom AI Chatbot Cost?', description: 'The factors that decide the price, and how to keep it under control.' },
+  { slug: 'n8n-automation-ideas', title: '7 Business Tasks You Can Automate With n8n and AI', description: 'Practical examples of repetitive work you can hand to a workflow.' },
+  { slug: 'how-to-hire-an-ai-developer', title: 'How to Hire an AI Developer: A Buyer\u2019s Checklist', description: 'Scope, ownership, testing and costs, before you order.' },
+];
