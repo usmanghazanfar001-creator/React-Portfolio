@@ -41,7 +41,7 @@ export const NAV_LINKS = [
 
 export const ABOUT = {
   intro: [
-    "I'm Usman Ghazanfar, an AI engineering student based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at Punjab Group of Colleges, expected in 2027.",
+    "I'm Usman Ghazanfar, an AI engineering student based in Faisalabad, Pakistan. I'm pursuing an Associate Degree in Artificial Intelligence (ADP-AI) at University of Central Punjab, expected in 2027.",
     "I'm developing practical skills in Python, AI and Machine Learning, and I enjoy turning them into working software: a LangGraph multi-agent store manager, an AI caption generator for Roman Urdu creators and a Flask learning app for discrete mathematics.",
     "I also take on AI development and automation work: OpenAI and ChatGPT API integrations, chatbots and agents, and workflow automation in n8n, Make or Zapier.",
     "I'm now expanding into Database Administration and Big Data Engineering. My goal is to become an AI and Data Engineering professional.",
@@ -462,7 +462,7 @@ export const TIMELINE = [
     type: 'education',
     date: 'Expected 2027',
     title: 'Associate Degree in Artificial Intelligence',
-    place: 'Punjab Group of Colleges · Faisalabad',
+    place: 'University of Central Punjab · Faisalabad',
     bullets: [
       'AI Fundamentals',
       'Mathematics for AI',
@@ -491,6 +491,8 @@ export const SERVICES_OFFERED = [
   { key: 'chatbots', title: 'Custom chatbots', description: 'AI chatbots and assistants for your website, app or business, in the languages your customers use.' },
   { key: 'api', title: 'API integration', description: 'Connect OpenAI and Claude to your app, website or existing tools.' },
   { key: 'automation', title: 'Automation', description: 'AI agents and n8n workflows that handle repetitive tasks and connect your apps.' },
+  { key: 'web', title: 'Web development', description: 'Fast, responsive websites and landing pages built with React and modern tools.' },
+  { key: 'mern', title: 'MERN & full-stack development', description: 'Full-stack web apps with MongoDB, Express, React and Node.js, including APIs, user login and databases.' },
 ];
 
 // Latest articles shown on the home page (internal links help visitors and search engines).

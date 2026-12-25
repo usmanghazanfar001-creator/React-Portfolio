@@ -289,13 +289,13 @@ function DataAI() {
 function Services() {
   return (
     <Section id="services" eyebrow="Services" title="AI integration and automation." wide
-      intro="I help apps, websites and businesses worldwide add AI chatbots, OpenAI and Claude integrations, and n8n automation.">
+      intro="I help apps, websites and businesses worldwide add AI chatbots, OpenAI and Claude integrations, n8n automation, and web or full-stack development.">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
         <img src={servicesImg} width="1200" height="720" loading="lazy" decoding="async"
           alt="Banner: AI integration with OpenAI and Claude for your app, website or business. Custom chatbots, API integration and automation."
           className="w-full rounded-2xl border border-line" />
         <div>
-          <ul className="space-y-5">
+          <ul className="space-y-4">
             {SERVICES_OFFERED.map((s) => (
               <li key={s.key} className="card p-5">
                 <h3 className="text-lg font-semibold text-white">{s.title}</h3>
